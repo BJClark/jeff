@@ -15,6 +15,19 @@ claude plugin install jeff@jeff
 
 All `/jeff:*` commands appear immediately. To uninstall: `claude plugin uninstall jeff@jeff`.
 
+### Dotfiles / scripted install
+
+To set jeff up with the rest of your environment, add a script such as `.dotfiles/jeff/install.sh`:
+
+```bash
+#!/usr/bin/env bash
+set -e
+claude plugin marketplace add BJClark/jeff
+claude plugin install jeff@jeff
+```
+
+It's safe to run again. To get a newer version later, run `claude plugin marketplace update jeff`, then `claude plugin update jeff@jeff`.
+
 ### Claude Code: try without installing
 
 ```bash
