@@ -1,43 +1,64 @@
-# Example: Building a backbone from scratch
+# Example: Framing the problem and building the backbone
 
-**User says:** "Let's start mapping out the onboarding flow for this product."
+**User says:** "Let's start mapping this product. It's a meal planner."
 
-**Context:** `.jeff/STORY_MAP.md` exists but is empty (template placeholders only). This is a fresh discovery session for a recipe-planning SaaS.
+**Context:** `.jeff/STORY_MAP.md` is an untouched template. `.jeff/research/USER_INTERVIEWS.md` has three interviews (P1–P3).
 
-**Claude's turn 1:** Read `.jeff/STORY_MAP.md`, confirm it's empty, and ask the backbone questions one at a time.
+**Claude's turn 1:** Read everything first, then offer a frame instead of asking for one.
 
-> "Great — we'll start with the backbone. First: who is the primary user going through onboarding? One persona is easier to map than a blend."
+> "I've read your three interviews. Here's a first go at the frame. The parts marked *guess* are mine:
+>
+> - **Problem:** Home cooks fall back on the same few meals because choosing is tiring (P1, P3).
+> - **For:** People who cook for a household most nights (P1, P2, P3).
+> - **They get:** They go into the week knowing what they'll cook. *Guess.*
+> - **We get:** They're still here after a month. *Guess.*
+>
+> What's wrong with it?"
 
-**User's answer:** "A home cook who just signed up after seeing a friend's shared meal plan."
+**User:** "'They get' is right. For us, it's that they invite others. That's how people find us."
 
-**Claude's turn 2:**
-> "Got it. What triggers them to start this journey — what's the moment just before they open the app for the first time?"
+**Claude's turn 2:** Pick the claim the plan rests on and ask how they know.
 
-**User's answer:** "They click the share link in iMessage and land on the signup page."
+> "Changed. That one matters a lot: how do we know people find you through invites?"
 
-**Claude's turn 3:**
-> "And what does 'done' look like from their side — what's the first moment they'd say 'okay, I got what I came for'?"
+**User:** "We don't, really. Two beta users did."
 
-**User's answer:** "They've saved a recipe to this week's plan and added ingredients to a shopping list."
+> "Then I'll note it as an assumption, **A1**: 'New users mostly arrive through a friend's shared plan.' How confident are you, 1 to 5, and how bad is it if it's wrong?"
 
-**Claude's turn 4:**
-> "Now walk me through the 3–8 big activities between clicking the link and that first-win moment. In the user's narrative order, not ours."
+**User:** "2. And pretty bad."
 
-**User's answer:** "They sign in, tell us a bit about their diet, browse recipes, pick one they like, save it to this week, and generate a shopping list."
+**Claude's turn 3:** Users, then the ends of the story.
 
-**Claude's turn 5:** Translate into verb-first activities and confirm.
+> "Logged as A1, confidence 2, cost H. We'll come back to it when we slice the first release.
+>
+> Is someone who's been *invited* different enough from the cook who does the inviting that you'd build something different for them?"
 
-> "So the backbone reads: **Sign in → Set preferences → Discover recipes → Save a recipe → Plan the week → Generate shopping list**. Six activities, narrative order. Sound right?"
+**User:** "Yes. They land on a plan that isn't theirs, with no account."
 
-**User:** "Yep — that's the spine."
+> "Two users then: **Home cook** and **Invited friend**. Let's map the invited friend first, since A1 says that's how it starts. The story begins when they tap a shared link. Where does it end?"
 
-**Claude writes to `.jeff/STORY_MAP.md`:**
+**User:** "When they have a shopping list for the week."
 
-```diff
- ## Backbone
- 
--| <!-- Activity 1 --> | <!-- Activity 2 --> | ... |
-+| Sign in | Set preferences | Discover recipes | Save a recipe | Plan the week | Generate shopping list |
-```
+**Claude's turn 4:** Draft the backbone and read it back aloud.
 
-**What to notice:** Claude asked the four backbone questions in sequence, one at a time, and translated the user's narrative into verb-first cells before committing. The user was never shown the template structure — only the resulting summary for confirmation. This is the "facilitate, don't transcribe" pattern.
+> "Here's the backbone, activities with their steps:
+>
+> - **Look at a friend's plan**: open the link, see what they're cooking
+> - **Start my own**: sign up, say what I don't eat
+> - **Choose dishes**: look through what's on offer, look closer at one, keep it
+> - **Plan the week**: put dishes on days, change my mind
+> - **Get the shopping**: see what I need, cross off what I have
+>
+> As a story: Sam taps a link in Messages, sees what Priya is cooking, and wants the same. Sam signs up, says no nuts, looks through some dishes and keeps four. They land on days, one gets swapped, and Sam has a shopping list on Sunday night.
+>
+> Anything missing?"
+
+**User:** "Sam would just copy Priya's plan. They wouldn't start from scratch."
+
+> "Good, that changes the middle. **Start my own** gets a step, 'copy the plan I was sent', and choosing dishes becomes something Sam does to *change* it. Good enough to go on?"
+
+**User:** "Yes."
+
+**Claude writes** the frame, both users and the backbone to `.jeff/STORY_MAP.md`; A1 to `.jeff/HYPOTHESES.md`; and seven `proposed` terms (two personas, five activities) to `.jeff/glossary/discovery.yml`.
+
+**What to notice:** Claude arrived with a draft and said which parts were guesses, so the user spent their effort correcting instead of composing. Only one claim got challenged, the one everything else rests on. And reading the map back as Sam's story is what exposed the missing step; the list of headings had looked fine.

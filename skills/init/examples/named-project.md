@@ -13,7 +13,7 @@
 mkdir -p .jeff/research .jeff/issues
 ```
 
-**Claude writes each template**, substituting `{project_name}` → `Meal Planner` and `{created}` → today's date.
+**Claude writes each template and the starter glossary**, substituting `{project_name}` → `Meal Planner` and `{created}` → today's date.
 
 **Claude's turn 2:**
 

@@ -1,6 +1,6 @@
 # jeff — Product Discovery Skills
 
-A set of AI-assistant skills for product discovery, combining **User Story Mapping** (Patton), **Opportunity Solution Trees** (Torres), and **Hypothesis-Driven Development** (Klein).
+A set of AI-assistant skills for product discovery, from a rough problem to a shipped release and back again. It combines **User Story Mapping** (Patton), **Opportunity Solution Trees** (Torres), and **Hypothesis-Driven Development** (Klein).
 
 Distributed as a **Claude Code plugin**. No Python, no build step — jeff is a set of markdown skills that plug directly into Claude Code (via the plugin system) or Cursor (via a rules file).
 
@@ -39,7 +39,7 @@ git clone https://github.com/BJClark/jeff ~/tools/jeff
 Cursor isn't plugin-aware, so `install.sh` writes a set of `.mdc` rule files:
 
 - `jeff.mdc` — always-on umbrella rule (command reference + workflow overview).
-- `jeff-init.mdc`, `jeff-map.mdc`, `jeff-opportunity.mdc`, `jeff-hypothesis.mdc`, `jeff-research.mdc`, `jeff-bdd.mdc`, `jeff-issues.mdc`, `jeff-help.mdc` — one on-demand rule per skill, each carrying its own description so Cursor loads it only when relevant. The `jeff-` prefix lives in the filename (not in the repo) so Cursor rules stay namespaced without polluting the plugin's skill names.
+- `jeff-init.mdc`, `jeff-map.mdc`, `jeff-opportunity.mdc`, `jeff-hypothesis.mdc`, `jeff-research.mdc`, `jeff-bdd.mdc`, `jeff-issues.mdc`, `jeff-learn.mdc`, `jeff-help.mdc` — one on-demand rule per skill, each carrying its own description so Cursor loads it only when relevant. The `jeff-` prefix lives in the filename (not in the repo) so Cursor rules stay namespaced without polluting the plugin's skill names.
 
 Uninstall: `~/tools/jeff/install.sh --uninstall --cursor --global` removes `jeff.mdc` and every `jeff-*.mdc`.
 
@@ -47,65 +47,43 @@ Uninstall: `~/tools/jeff/install.sh --uninstall --cursor --global` removes `jeff
 
 | Command | What it does |
 |---------|-------------|
-| `/jeff:init` | Scaffold `.jeff/` directory with artifact templates |
-| `/jeff:map` | Create or update the user story map (backbone, skeleton, ribs) |
-| `/jeff:opportunity` | Build an Opportunity Solution Tree |
-| `/jeff:hypothesis` | Create and track testable hypotheses |
+| `/jeff:init` | Set up `.jeff/`, or add newer files to an older one |
+| `/jeff:map` | Frame the problem, map the journey, slice releases by outcome |
 | `/jeff:research interview` | Capture a user interview |
+| `/jeff:research journey` | Map how people get it done today |
 | `/jeff:research insight` | Synthesize insights across research |
-| `/jeff:bdd` | Generate BDD-style tasks with acceptance criteria |
-| `/jeff:issues` | Generate GitHub issues from artifacts |
-| `/jeff:help` | Show the command reference and workflow overview |
+| `/jeff:opportunity` | Explore needs and compare solutions in an Opportunity Solution Tree |
+| `/jeff:hypothesis` | Find the riskiest assumptions, test them, record results |
+| `/jeff:bdd` | Turn a release into tasks with acceptance criteria |
+| `/jeff:issues` | Generate Linear or GitHub issues from artifacts |
+| `/jeff:learn` | Look back at a shipped release and feed it into the next |
+| `/jeff:help` | Say where the project stands, what's next, and list the commands |
 
 ## Workflow
 
 ```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                           PRODUCT DISCOVERY                             │
-├─────────────────────────────────────────────────────────────────────────┤
-│                                                                         │
-│  1. INITIALIZE                                                          │
-│     /jeff:init                                                          │
-│     └── Creates .jeff/ directory with artifact templates                │
-│                                                                         │
-│  2. MAP THE USER JOURNEY                                                │
-│     /jeff:map                                                           │
-│     └── Build the story map: backbone → walking skeleton → ribs         │
-│         Output: .jeff/STORY_MAP.md                                      │
-│                                                                         │
-│  3. IDENTIFY OPPORTUNITIES                                              │
-│     /jeff:opportunity                                                   │
-│     └── Create Opportunity Solution Tree from research                  │
-│         outcome → opportunities → solutions → experiments               │
-│         Output: .jeff/OPPORTUNITIES.md                                  │
-│                                                                         │
-│  4. FORM HYPOTHESES                                                     │
-│     /jeff:hypothesis                                                    │
-│     └── Convert risky assumptions into testable hypotheses              │
-│         Output: .jeff/HYPOTHESES.md                                     │
-│                                                                         │
-│  5. CAPTURE RESEARCH (ongoing)                                          │
-│     /jeff:research interview    → Document user interviews              │
-│     /jeff:research insight      → Extract patterns into insights        │
-│         Output: .jeff/research/                                         │
-│                                                                         │
-│  6. GENERATE IMPLEMENTATION TASKS                                       │
-│     /jeff:issues                → GitHub issues from artifacts          │
-│     /jeff:bdd                   → BDD-style tasks with acceptance criteria│
-│         Output: .jeff/issues/ or .jeff/TASKS.md                         │
-│                                                                         │
-└─────────────────────────────────────────────────────────────────────────┘
+/jeff:init → /jeff:map → /jeff:hypothesis → /jeff:bdd or /jeff:issues → ship → /jeff:learn
+                 ↑              ↑                                                    |
+                 └──────────────┴──────────── what you learned ─────────────────────┘
+
+/jeff:research and /jeff:opportunity feed the map whenever you know more, or need more ideas.
 ```
 
-### Typical Flow
+1. **Start**: `/jeff:init` sets up `.jeff/`.
+2. **Map**: `/jeff:map` settles what problem this is and for whom, lays out what people do, then slices a first release around one outcome. Give it a brief or notes and it starts from those.
+3. **Understand**: `/jeff:research` keeps interviews, how people manage today, and the patterns in them. `/jeff:opportunity` turns needs into solutions you can compare.
+4. **Check**: `/jeff:hypothesis risks` shows what the release rests on. Test the part you're unsure of and can't afford to be wrong about.
+5. **Build**: `/jeff:bdd` for tasks with acceptance criteria, `/jeff:issues` to file them in Linear or GitHub.
+6. **Learn**: once people have used it, `/jeff:learn` compares what happened with what you hoped for, and updates the map for the next release.
 
-1. **Start a new project**: `/jeff:init` scaffolds `.jeff/` with templates
-2. **Define the user journey**: `/jeff:map` walks you through backbone, walking skeleton, ribs
-3. **Dig into opportunities**: `/jeff:research` to capture interviews, then `/jeff:opportunity` to build the OST
-4. **Identify risks**: `/jeff:hypothesis` to surface and plan validation for assumptions
-5. **Build**: When ready to implement, `/jeff:issues` for GitHub issues or `/jeff:bdd` for tasks with acceptance criteria
+The order is a suggestion. Any command works at any time, and `/jeff:help` tells you where you are.
 
-Each artifact builds on the previous ones — the story map informs opportunities, opportunities inform hypotheses, and all three feed into issue generation.
+### How it works with you
+
+- It starts from what's already written down and offers a first version for you to correct.
+- It asks "how do we know?" about the claims that matter, and keeps facts apart from assumptions.
+- Questions you can't answer yet are parked and come back when they matter.
+- Nothing is saved until you've agreed to it, and one file never changes another behind your back.
 
 ## Project Structure
 
@@ -114,16 +92,27 @@ After `/jeff:init`, your project will have:
 ```
 .jeff/
 ├── config.yaml                 # Project settings
-├── STORY_MAP.md               # Backbone, walking skeleton, ribs
-├── OPPORTUNITIES.md           # OST: outcome → opportunities → solutions
-├── HYPOTHESES.md              # Assumptions, metrics, validation plans
-├── TASKS.md                   # BDD tasks with acceptance criteria
+├── STORY_MAP.md                # Frame, users, activities → steps → stories, releases
+├── OPPORTUNITIES.md            # Outcome → opportunities → solutions compared
+├── HYPOTHESES.md               # Assumptions, and the ones being tested
+├── TASKS.md                    # Tasks with acceptance criteria
+├── LEARNINGS.md                # What each release taught you
+├── QUESTIONS.md                # Questions parked until they matter
 ├── research/
-│   ├── USER_INTERVIEWS.md     # Individual interview notes
-│   ├── INSIGHTS.md            # Synthesized patterns
-│   └── VALIDATION_RESULTS.md  # Experiment outcomes
-└── issues/                    # Generated issue drafts
+│   ├── USER_INTERVIEWS.md      # Individual interview notes
+│   ├── JOURNEY.md              # How people do it today
+│   ├── INSIGHTS.md             # Synthesized patterns
+│   └── VALIDATION_RESULTS.md   # Experiment outcomes
+├── glossary/                   # The words users and the team use
+├── decisions/                  # One short file per decision worth remembering
+└── issues/                     # Records of generated issues
 ```
+
+If the project already keeps a glossary in `research/glossary/`, jeff adds terms there and decisions in `research/decisions/` instead.
+
+### Upgrading from 0.3
+
+Existing projects keep working. Run `/jeff:init` to add the newer files; it never changes the ones you have. Table-style story maps are still readable by every skill, and `/jeff:map` offers to convert them. What 0.3 called the walking skeleton (MVP) is now the first part of release R1 to be built.
 
 ## Skill Anatomy
 
@@ -145,12 +134,13 @@ skills/<name>/
 - **SKILL.md body** (loaded on match) — the trigger list, inputs, numbered workflow, output contract, and pointers to companion files.
 - **`references/` and `examples/`** (loaded on demand) — heavy context that only materialises when the workflow explicitly reads it.
 
-Thin wrappers in `commands/<name>.md` expose each skill as a `/jeff:<name>` slash command (the `jeff:` prefix comes from the plugin name in `.claude-plugin/plugin.json`). The wrapper's only job is to invoke the matching skill; everything else lives under `skills/`.
+Claude Code exposes each skill as `/jeff:<name>`; the `jeff:` prefix comes from the plugin name in `.claude-plugin/plugin.json`. Don't add a `commands/` file with the same name as a skill: it hides the skill, and the skill's instructions never load.
 
 See [AGENTS.md](AGENTS.md) for the full architecture diagram.
 
 ## Methodology Sources
 
-- [User Story Mapping by Jeff Patton](https://www.jpattonassociates.com/the-new-backlog/)
+- [User Story Mapping by Jeff Patton](https://www.jpattonassociates.com/the-new-backlog/). Version 0.4 also takes ideas from Patton's own [Story Mapping plugin](https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/), among them framing before mapping, steps within activities, releases sliced by outcome, the confidence check, and looking back at each release. The wording here is ours. That plugin goes further, with visual maps and coaching, and has its own licence; jeff isn't affiliated with it.
 - [Build Better Products by Laura Klein](https://rosenfeldmedia.com/books/build-better-products/)
 - [Opportunity Solution Trees by Teresa Torres](https://www.producttalk.org/opportunity-solution-trees/)
+- The walking skeleton is Alistair Cockburn's term

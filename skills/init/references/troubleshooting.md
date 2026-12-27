@@ -2,7 +2,7 @@
 
 ## `.jeff/` already exists
 
-Ask before overwriting. If the user confirms a reinit, preserve every file whose content differs from the template (those are their edits) and only rewrite the templates the user hasn't touched.
+List what's missing, ask, and add only that. Existing files are never rewritten.
 
 ## Permission denied
 
@@ -22,4 +22,4 @@ Slashes, colons, and quotes in the name break YAML. Either escape them or ask th
 
 ## Partial write
 
-If the skill crashes mid-scaffold, `.jeff/` will be incomplete. On the next run, `Read .jeff/config.yaml`: if it's missing, treat the directory as uninitialized and proceed with a fresh scaffold (overwriting whatever partial files exist).
+If the skill crashes mid-scaffold, `.jeff/` will be incomplete. On the next run, `Read .jeff/config.yaml`: if it's missing, treat the directory as uninitialized and write every file that isn't there yet. Files that made it to disk stay as they are.

@@ -2,74 +2,98 @@
 
 Each section names a failure mode, how to detect it, and what to redirect to.
 
-## Solution-shaped stories
+## Mapping before framing
 
-**Detection.** Story starts with a verb that belongs to the team ("Build", "Add", "Implement") or names a component ("the dashboard", "the recommendation engine", "the admin panel").
+**Detection.** The user wants to list activities but can't say who has the problem or what changes for them.
 
-**Why it's bad.** A solution-shaped story locks in implementation before the user need is understood. It can't be compared to alternative solutions because it *is* the solution.
+**Why it's bad.** Nothing on the map can be ruled out, so it grows until it's useless.
 
-**Redirect.** Ask: "What is the user trying to do when they encounter this?" Write the activity. Capture the proposed solution as a candidate under that activity, not the activity itself.
+**Redirect.** Ten minutes on the frame. Guesses are fine, written as assumptions.
 
-## Output-shaped activities
+## Solution-shaped steps
 
-**Detection.** An activity names a team deliverable ("Launch the mobile app", "Migrate to v2 API") instead of a user action.
+**Detection.** A step starts with a verb that belongs to the team ("Build", "Add", "Implement") or names a component ("the dashboard", "the admin panel").
 
-**Why it's bad.** Activities are supposed to be user behaviour. Team outputs don't belong on the backbone — they belong in a roadmap or delivery plan.
+**Why it's bad.** It settles the design before the need is understood, and can't be compared with anything.
 
-**Redirect.** "What does launching the app *let the user do* that they can't do today?" Write that.
+**Redirect.** "What is the person trying to do when they meet this?" Write that as the step and the idea as a story under it.
 
-## Skeleton that's actually a rib
+## Team output on the backbone
 
-**Detection.** The proposed skeleton story, if removed, still leaves the end-to-end flow working. Or the story includes words like "with recommendations", "with filtering", "with analytics".
+**Detection.** An activity names a deliverable ("Launch the mobile app", "Migrate to v2").
 
-**Why it's bad.** The skeleton's whole job is to be the minimum that keeps the flow alive. If it has adjectives, it's already optional.
+**Redirect.** "What does that *let someone do* that they can't do today?" Write that.
 
-**Redirect.** Strip every adjective. Re-ask: "What's the thinnest version of this that keeps the user able to reach the next activity?"
+## Vague verbs
 
-## Skeleton that skips an activity
+**Detection.** "Manage recipes", "Handle payments", "Use the planner".
 
-**Detection.** A backbone column has no skeleton cell.
+**Why it's bad.** They hide several different things people do, so the stories under them don't line up.
 
-**Why it's bad.** If users can't traverse that activity, they can't reach the activities downstream. The flow is broken.
+**Redirect.** "Talk me through the last time someone did that." Use the verbs they say.
 
-**Redirect.** Either add a skeleton story or remove the backbone column. An activity with no skeleton is not an activity — it's an aspiration.
+## Users split by job title or age
 
-## Feature-fixation under an activity
+**Detection.** Five user types who'd all need the same product.
 
-**Detection.** The user proposes one rib and stops. Everything else under that column is empty.
+**Redirect.** "What would we build differently for this one?" If nothing, merge them.
 
-**Why it's bad.** A single rib without alternatives is a commitment, not a candidate. Teams that map this way skip the comparison step and pick the first idea by default.
+## Everyone on the team is the user
 
-**Redirect.** "What are two other ways a user could solve this, even if they're worse?" Write them alongside. The decision comes later; first the map needs alternatives.
+**Detection.** Every "how do we know?" is answered with "I'd want that".
 
-## Too many activities in the backbone (15+)
+**Why it's bad.** The team's needs are real evidence about the team, and nobody else.
 
-**Detection.** The backbone has more than 8 cells.
+**Redirect.** Name one person outside the team with this problem. If they can't, that's the first assumption to test.
 
-**Why it's bad.** A long backbone is either too granular (stories masquerading as activities) or too broad (multiple products on one map).
+## The flowchart
 
-**Redirect.** Ask the user to group adjacent cells. Frame: "Which two of these would a user describe as the same phase?" Collapse until 3–8 remain.
+**Detection.** Steps such as "If logged in…", or the same activity twice for different cases.
 
-## Too few activities in the backbone (1–2)
+**Redirect.** Tell the usual story across the top. Put each "if" as a story under the step where it happens.
 
-**Detection.** The backbone has only one or two cells.
+## One idea per step
 
-**Why it's bad.** Under-specified. The user journey has structure — either you haven't elicited it or the mapped scope is too narrow.
+**Detection.** Every step has exactly one story.
 
-**Redirect.** Ask the user to narrate a single user's day-in-the-life using the product. Every distinct phase becomes a column.
+**Why it's bad.** One option is a commitment nobody noticed themselves making.
 
-## Ambiguous priority semantics
+**Redirect.** "What's a simpler way to help here? What would be better?"
 
-**Detection.** Existing map uses labels the user introduced ("P0", "Must", "Critical") without a legend.
+## Only sunny days
 
-**Why it's bad.** Teams have different definitions. Silently normalising to Release 1 / Future will distort intent.
+**Detection.** No **Goes wrong** line anywhere.
 
-**Redirect.** Ask: "What does P0 mean for you — shipping in the next release, or shipping in the next sprint?" Then map to the template's Release 1 / Future columns explicitly.
+**Redirect.** Pick the two or three steps where failure would hurt most. "What happens when this fails? How do they get back on track?"
 
-## Narrative order broken
+## Release chosen by priority, not by goal
 
-**Detection.** Activities are arranged by team, component, or alphabetical — not by the order a user performs them.
+**Detection.** R1 is the ten most important stories, and no one can say who could use it on its own.
 
-**Why it's bad.** The map loses its "reads like a sentence" property. Planning against it becomes harder because cross-column dependencies stop being obvious.
+**Redirect.** Write **For** and **Outcome** first, then test each story against them.
 
-**Redirect.** Ask the user to re-tell the journey as a story. Reorder columns to match the narrative. Make a note if some activities are non-sequential (parallel or optional).
+## Release that's one activity deep
+
+**Detection.** All of R1 sits under one activity.
+
+**Redirect.** "What do they do next, after this?" Thin that column and cover the others. Exception: a feature map in an existing product, where the rest of the story is already built.
+
+## "Walking skeleton" used to mean the MVP
+
+**Detection.** The user says "the skeleton is what we'll launch".
+
+**Redirect.** Don't argue about words. "Let's say who launch is for and what they get; that's R1. Then we pick what to build first inside it." If the two turn out the same, fine.
+
+## Too much detail too soon
+
+**Detection.** Stories in the third release have notes and edge cases while R1 has no measure.
+
+**Redirect.** Leave later releases as headlines.
+
+## A map nobody checked
+
+**Detection.** The user says yes to everything you suggest.
+
+**Why it's bad.** The value of a map is the shared understanding that comes from arguing about it.
+
+**Redirect.** Point at the two guesses you trust least and ask about those by name.

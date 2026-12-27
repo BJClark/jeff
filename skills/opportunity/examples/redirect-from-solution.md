@@ -25,7 +25,7 @@
 **Claude's turn 4:** Record the opportunity, then force multiple solutions before returning to recommendations.
 
 ```markdown
-## Opportunity O3: Users struggle to find recipes they'll actually cook
+### O3: Users struggle to find recipes they'll actually cook
 - **Evidence:** P3 quote: "I always cook the same thing because the list is overwhelming." Usage data: 60% sessions end without save.
 - **Impact:** H (directly blocks the "save a recipe" activity in the story map)
 ```
@@ -46,19 +46,19 @@
 **Claude writes to `.jeff/OPPORTUNITIES.md`:**
 
 ```markdown
-## Opportunity O3: Users struggle to find recipes they'll actually cook
+### O3: Users struggle to find recipes they'll actually cook
 - Evidence: P3 quote; 60% session drop-off data.
 - Impact: H
 
-### Solution A: Recommendation engine
+#### O3-A: Recommendation engine
 - Assumption: Algorithmic matching beats human curation for this user.
 - Experiment: Wizard of Oz — manually curate 5 users' weekly lists for 1 week. 5 days.
 
-### Solution B: Curated weekly lists
+#### O3-B: Curated weekly lists
 - Assumption: Human curation matches user taste well enough.
 - Experiment: Same as A (this experiment tests both).
 
-### Solution C: Better filters
+#### O3-C: Better filters
 - Assumption: Users know what they want given filters.
 - Experiment: Prototype a filter sidebar; watch 5 users use it.
 ```

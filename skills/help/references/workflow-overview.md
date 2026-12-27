@@ -6,24 +6,22 @@ This is the deeper tour of how the skills interact. Read this after `/jeff:help`
 
 ### User Story Mapping (Jeff Patton)
 
-Organises work around **what the user does** — not what the team builds. The map has three layers:
+Organises work around **what people do** — not what the team builds.
 
-- **Backbone** — 3–8 big user activities, narrative order, left to right.
-- **Walking skeleton** — the thinnest story per activity that keeps the end-to-end flow alive.
-- **Ribs** — everything else, split into Release 1 (ships) and Future (doesn't yet).
-
-Patton's test: "If you're not talking about users and what they do, you're not story mapping."
+- **Frame** — the problem, who has it, what they'll get, what the business gets.
+- **Backbone** — activities and the steps within them, in the order people do them.
+- **Stories** — ways the product could help with each step: simple, better, and what to do when it goes wrong.
+- **Releases** — slices across the map, each getting particular people to a particular outcome.
+- **Walking skeleton** — the first thing built inside a release, running thinly from end to end. Not the MVP.
 
 ### Opportunity Solution Trees (Teresa Torres)
 
 Keeps the team anchored on **outcomes over outputs**:
 
-- **Outcome** — a measurable business/user result.
+- **Outcome** — what people will be able to do, and what that does for the business.
 - **Opportunities** — customer needs discovered through research.
-- **Solutions** — candidate ways to address an opportunity (≥3 per opportunity).
+- **Solutions** — candidate ways to address an opportunity (≥3, one of them not software), compared side by side.
 - **Experiments** — cheapest tests of the riskiest assumptions.
-
-The tree is a working document. Torres' data: teams that force ≥3 solutions per opportunity pick the "obvious first" solution less than half the time.
 
 ### Hypothesis-Driven Development (Laura Klein)
 
@@ -39,81 +37,94 @@ Never delete invalidated hypotheses. They're the memory of what's been tried.
 ## How the artifacts talk to each other
 
 ```
-STORY_MAP.md  ←──────── shapes which opportunities are worth exploring ───────────  OPPORTUNITIES.md
-      ↓                                                                                    ↓
-      └───── backbone activities suggest where tasks cluster ─────→ TASKS.md    assumptions become → HYPOTHESES.md
-                                                                          ↑                               ↓
-                                                                          └──── results feed back ────────┘
+research/USER_INTERVIEWS.md ──→ research/JOURNEY.md ──→ OPPORTUNITIES.md ──→ STORY_MAP.md ──→ TASKS.md ──→ Linear or GitHub
+              └───────────────→ research/INSIGHTS.md ──────↑    │                │  ↑
+                                                                ↓                ↓  │
+                                                          HYPOTHESES.md ←── assumptions
+                                                                                    │
+                                                 LEARNINGS.md (after each release) ─┘
 
-          research/INSIGHTS.md  ─── evidence for opportunities, contradicts hypotheses, scopes patterns
+QUESTIONS.md, the glossary and decisions/ collect from all of them.
 ```
 
 In practice:
 - An **interview** (P4 says the list feels overwhelming) lands in `research/USER_INTERVIEWS.md`.
-- Across 3 interviews, a **pattern** emerges → `research/INSIGHTS.md`.
-- The insight becomes **evidence** on an opportunity in `OPPORTUNITIES.md`.
-- A candidate solution's riskiest assumption graduates into a **hypothesis** in `HYPOTHESES.md`.
-- The experiment runs; results go in `research/VALIDATION_RESULTS.md` and update the hypothesis status.
-- A validated solution spawns **tasks** in `TASKS.md` via `/jeff:bdd`.
-- Tasks become **GitHub issues** via `/jeff:issues`.
+- Three interviews in, you can lay out **today's journey**, and a **pattern** becomes an insight.
+- The insight becomes **evidence** on an opportunity.
+- The solution you choose becomes **stories** on the map, and a release gives them a goal.
+- Whatever the release rests on without evidence is an **assumption**. The riskiest become **hypotheses** and get tested before you build.
+- The release becomes **tasks** and **issues**.
+- After it ships, what people did becomes **learnings**, which settle assumptions and change the next release.
 
 ## When to use each command
 
 ### `/jeff:init`
-- First command in any new project. Scaffolds `.jeff/` and 8 template files.
-- Also when another skill errors with "`.jeff/` missing."
+- First command in any new project.
+- Again after updating jeff, to add files newer versions use. It never changes existing ones.
 
 ### `/jeff:map`
-- Starting a new project (build the backbone).
-- Scoping an MVP (build the walking skeleton).
-- Prioritising a release (fill ribs, apply the "would you ship without it?" test).
-- Reviewing a stale map (cut the map back to what you'd actually ship).
-
-### `/jeff:opportunity`
-- Translating research insights into opportunities.
-- Responding when someone says "add feature X" (redirect to the need).
-- Generating ≥3 candidate solutions per opportunity.
-- Picking the cheapest experiment for a risky assumption.
-- Reviewing an OST that's gone stale.
-
-### `/jeff:hypothesis`
-- Formalising a risky assumption as an experiment.
-- Recording results after an experiment completes.
-- Reviewing the active list for falsifiability and staleness.
+- Starting something new, from a conversation or a document.
+- Adding a feature: map just that feature's story.
+- Deciding what's in a release and what to build first.
+- Reviewing a stale map.
 
 ### `/jeff:research`
 - After every user interview — log while it's fresh.
-- After 3–5 interviews — synthesise patterns into insights.
-- When an insight reinforces or contradicts the OST — link both.
+- Before designing — `journey` lays out how people manage today.
+- After 3–5 interviews — `insight` draws out patterns.
+
+### `/jeff:opportunity`
+- You have a problem and no solution.
+- Someone says "add feature X" (it goes back to the need).
+- You have several ideas and need to choose.
+
+### `/jeff:hypothesis`
+- `risks` before building a release: what is it resting on?
+- Turning a risky assumption into a test.
+- Recording results.
+- Reviewing the active list for falsifiability and staleness.
 
 ### `/jeff:bdd`
-- After the story map is populated — turn stories into tasks with acceptance criteria.
+- When a release is sliced — turn its stories into tasks with acceptance criteria.
 - After the story map changes — regenerate affected tasks without disturbing in-flight ones.
-- Before handing work to engineering.
 
 ### `/jeff:issues`
-- When tasks are ready for engineering pickup.
+- When work is ready for engineering pickup.
 - Defaults to `--dry-run` — preview before committing.
 - Supports filtering by source (`map`, `opportunities`, `hypotheses`) for staggered batches.
 
+### `/jeff:learn`
+- Once people have had time to use a release.
+- Before slicing the next one.
+
 ## Common pitfalls
 
-1. **Jumping to features before mapping user activities.** Use `/jeff:map` first; `/jeff:opportunity` builds on it.
-2. **Writing opportunities that are really solutions.** `/jeff:opportunity` will redirect — let it.
-3. **Non-falsifiable hypotheses.** `/jeff:hypothesis` won't record a hypothesis without a threshold.
-4. **Single-source insights.** `/jeff:research insight` will file patterns with N=1 under `Emerging Patterns`, not `Key Insights`.
-5. **Creating 30 GitHub issues at once.** `/jeff:issues` warns and suggests splitting.
-6. **Deleting invalidated hypotheses.** Don't. The `## Invalidated` section is the team's memory.
+1. **Listing features before telling the story.** Frame and backbone first.
+2. **Calling the walking skeleton the MVP.** The release is what people get; the skeleton is how you start building it.
+3. **Filling a release by importance.** Give it a goal, then keep only what the goal needs.
+4. **Treating a document as evidence.** "The PRD says so" still needs a "how do we know?"
+5. **Writing opportunities that are really solutions.** `/jeff:opportunity` will redirect — let it.
+6. **Testing everything.** Test what you're unsure of and can't afford to be wrong about.
+7. **Single-source insights.** One interview is a story; it goes under `Emerging Patterns`.
+8. **Creating 30 issues at once.** One release at a time.
+9. **Shipping and moving on.** Five minutes with `/jeff:learn` is worth more than another planning session.
+
+## Projects started before jeff 0.4
+
+Everything still works. Table-style story maps are readable by every skill, and `/jeff:map` offers to convert them. Tasks marked `MVP` mean the walking skeleton of R1. Run `/jeff:init` to add the newer files.
 
 ## Where to go next
 
 - **New to discovery?** Read `skills/map/references/methodology.md` and `skills/opportunity/references/methodology.md`.
+- **Want to see a finished map?** `skills/map/examples/finished-map.md`.
 - **Picking an experiment?** `skills/opportunity/references/experiment-methods.md`.
 - **Writing good acceptance criteria?** `skills/bdd/references/acceptance-criteria.md`.
+- **Setting up Linear?** `skills/issues/references/linear-setup.md`.
 - **Setting up GitHub?** `skills/issues/references/gh-cli-setup.md`.
 
 ## Methodology sources
 
-- Jeff Patton, *User Story Mapping* (O'Reilly, 2014).
+- Jeff Patton, *User Story Mapping* (O'Reilly, 2014), and ideas from the [Story Mapping plugin](https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/).
 - Teresa Torres, *Continuous Discovery Habits* (Product Talk, 2021).
 - Laura Klein, *Build Better Products* (Rosenfeld, 2016).
+- Alistair Cockburn, for the walking skeleton.

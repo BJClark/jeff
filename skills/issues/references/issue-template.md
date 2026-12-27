@@ -1,17 +1,21 @@
-# GitHub Issue Template
+# Issue Template
 
-Every issue generated from jeff artifacts follows this structure. Consistent shape makes triage scannable and keeps the discovery → engineering trace visible from within GitHub.
+The same body works in Linear and GitHub.
+
+Every issue generated from jeff artifacts follows this structure. Consistent shape keeps triage scannable, and the context lets someone pick up an issue without having been in the mapping session.
 
 ## Template
 
 ```markdown
 ## Summary
-[One or two sentences on what needs to be built and why.]
+[Who needs this, what they'll be able to do, and why. One or two sentences.]
 
 ## Context
-- **Source:** [STORY_MAP.md > Activity > Story | OPPORTUNITIES.md > Opportunity > Solution | HYPOTHESES.md > H#]
-- **Priority:** [MVP | Release 1 | Experiment]
-- **Why this matters:** [User impact / business-outcome connection.]
+- **Who:** [User type]
+- **Where in their journey:** [Activity › Step]
+- **Release:** [R1: outcome it serves] (walking skeleton: build first)
+- **Resting on:** [Open assumption or hypothesis, or leave the line out]
+- **Source:** [STORY_MAP.md > Activity > Step > S# | OPPORTUNITIES.md > O#-A | HYPOTHESES.md > H#]
 
 ## Acceptance Criteria
 - [ ] [Specific, testable criterion]
@@ -21,37 +25,37 @@ Every issue generated from jeff artifacts follows this structure. Consistent sha
 [Technical considerations, dependencies, open questions, research links.]
 ```
 
+For an opportunity or experiment issue, replace **Where in their journey** and **Release** with **Opportunity:** and the outcome it serves.
+
 ## Field rules
 
-- **Summary** — behaviour-focused. What does the user get? What's the business reason? Not "Build the save endpoint" — "User can save a recipe from the list so they can plan the week."
-- **Source** — full path through the discovery artifact so a reader can open the file and see the context. Always include the artifact filename and heading path.
-- **Priority** — maps directly from the source:
-  - Walking-skeleton story → `MVP`
-  - Release 1 story → `Release 1`
-  - Opportunity solution → `Opportunity` (not MVP/R1 yet; belongs in the tree, not the release plan until scheduled)
-  - Untested hypothesis → `Experiment`
-- **Why this matters** — connects to user pain or business outcome. Pull from `OPPORTUNITIES.md` if the source traces back to one; otherwise write a one-line rationale.
-- **Acceptance Criteria** — behavioural, 3–6 items, pass/fail. Same rules as `jeff:bdd`.
-- **Notes** — links to interviews, research insights, dependencies on other issues, instrumentation needs. GitHub will render `#123`-style issue references; use them for dependencies.
+- **Summary** — behaviour-focused. Not "Build the save endpoint" — "Home cooks can keep a dish they like, so it's there when they plan the week."
+- **Release** — copied from the map: its number and outcome. Say "walking skeleton: build first" only if the story is on that release's skeleton line.
+- **Resting on** — the thing that would make this issue pointless if it turned out false. An engineer who knows "we're only 2 out of 5 sure people arrive this way" builds differently.
+- **Source** — always include the artifact filename and heading path. An older table map has no steps or IDs: `STORY_MAP.md > Activity > Story name`.
+- **Acceptance Criteria** — behavioural, 3–6 items, pass/fail. Same rules as `jeff:bdd`. If `TASKS.md` has them, copy those.
+- **Notes** — links to interviews, research insights, dependencies on other issues. GitHub will render `#123`-style issue references; use them for dependencies. In Linear, use a "blocked by" relation instead.
 
 ## Title conventions
 
-- **MVP issues**: start the title with the user behaviour. "User can save a recipe to Saved."
+- **Story issues**: start the title with the user behaviour. "Invited friend can see a shared plan without an account."
 - **Opportunity issues**: start with "Explore: " to mark it as discovery work, not build work. "Explore: Curated weekly list solves 'users struggle to find recipes they'll cook'."
 - **Experiment issues**: start with "Experiment: " followed by the hypothesis ID. "Experiment: H4 — Push notifications A/B test."
 
-Consistent prefixes make grep-filtering the issue list trivial.
+Consistent prefixes keep grep-filtering the issue list trivial.
 
 ## Labels
 
 Always:
-- `jeff` — signals the issue came from a jeff artifact. Filterable in GitHub.
+- `jeff` — signals the issue came from a jeff artifact. Filterable in the tracker.
 
 By source:
-- `mvp` — walking-skeleton stories.
-- `release-1` — Release 1 stories.
+- `release-1`, `release-2`, … — the story's release (GitHub only; Linear uses a project).
+- `walking-skeleton` — also on that release's skeleton line (GitHub only; Linear uses a milestone).
 - `opportunity` — opportunity solutions.
 - `experiment` — hypothesis validation issues.
+
+Issues made by jeff before 0.4 carry `mvp` where newer ones carry `release-1` and `walking-skeleton`. If the repo already uses `mvp`, ask whether to keep to it.
 
 By scope (optional, user-provided):
 - `frontend`, `backend`, `infra`, etc. — if the user wants engineering-scope labels, ask.
@@ -60,24 +64,23 @@ By scope (optional, user-provided):
 
 ```markdown
 ## Summary
-User can save a recipe from the main list so they can plan the week. Tap the heart icon on any recipe card to add it to the 'This Week' list.
+Someone who was sent a plan can see what their friend is cooking before signing up, so they can tell whether this is worth their time.
 
 ## Context
-- **Source:** STORY_MAP.md > Save a recipe > Heart button to save
-- **Priority:** MVP
-- **Why this matters:** The walking-skeleton flow requires users to be able to commit to a recipe; without this, Plan the week and Generate shopping list have nothing to operate on.
+- **Who:** Invited friend (arrives on someone else's plan, with no account)
+- **Where in their journey:** Look at a friend's plan › Open the link
+- **Release:** R1: invited friends go into the week with a plan and a shopping list (walking skeleton: build first)
+- **Resting on:** A1, new users mostly arrive through a friend's shared plan. Confidence 2 of 5, being tested in H1.
+- **Source:** STORY_MAP.md > Look at a friend's plan > Open the link > S1
 
 ## Acceptance Criteria
-- [ ] Each recipe card displays a heart icon.
-- [ ] Tapping an unsaved heart adds the recipe to 'This Week' and fills the heart.
-- [ ] Tapping an already-saved heart leaves the list unchanged (no duplicates).
-- [ ] If the save API fails, the system shows a retry toast; the recipe is not silently lost.
-- [ ] The saved recipe persists across app restarts.
+- [ ] When someone without an account opens a shared link, they see the week's dishes by day.
+- [ ] The page names the friend who shared it.
+- [ ] A "Make my own" button leads to sign-up.
+- [ ] If the plan has been deleted, the page says so and shows a sample plan instead (needed before R1 ships, not for the skeleton).
 
 ## Notes
-- Traces to Opportunity O1 ("Users struggle to commit during discovery"), Solution B.
-- Linked interview: P3 quote ("I always cook the same three things").
-- Depends on the recipe-list rendering issue (#12).
+- Copying the plan (#14) depends on this.
 ```
 
-Labels on this issue: `jeff`, `mvp`.
+On GitHub, its labels are `jeff`, `release-1`, `walking-skeleton`. In Linear it's labelled `jeff`, in the R1 project, under the `Walking skeleton` milestone.

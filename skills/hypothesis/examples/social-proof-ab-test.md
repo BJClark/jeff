@@ -40,7 +40,9 @@
 > - **Run conditions** — 50/50 traffic, run until 5,000 signups per arm or 14 days, whichever first. Stop early only if p < 0.01 against the treatment (guardrail against shipping a loss).
 > - **Measurement** — Amplitude funnel `pricing_page_viewed → signup_completed`, segmented by `experiment_arm`, paid-traffic cohort only. Pull at stop; record both arms' conversion and the lift.
 >
-> That looks runnable. Writing it up."
+> Last thing, before there's a result to argue about: what will you do if it works, and if it doesn't?"
+
+**User:** "Ship it to everyone if it works. If not, take it out and try testimonials."
 
 **Claude writes to `.jeff/HYPOTHESES.md`:**
 
@@ -56,6 +58,7 @@
   - **Setup**: grayscale customer-logo strip above pricing table, behind `pricing_social_proof` flag. Confirm `signup_completed` event carries `experiment_arm` property before launch.
   - **Run conditions**: 50/50 split on first-time paid-traffic visitors. Stop at 5,000 signups per arm or 14 days, whichever first. Early-stop only if treatment is losing at p < 0.01.
   - **Measurement**: Amplitude funnel `pricing_page_viewed → signup_completed`, segmented by `experiment_arm`, paid-traffic cohort. Pull conversion and lift for both arms at stop.
+- **If yes / if no**: Yes: ship the logo strip to everyone. No: remove it, and try testimonials next.
 - **Status**: Untested
 ```
 

@@ -2,16 +2,16 @@
 
 **User says:** "Just regenerate tasks for 'Plan the week' — we changed the story map."
 
-**Context:** `.jeff/STORY_MAP.md` was edited: 'Plan the week' column now has a different walking-skeleton story ("Drag recipes to day slots" instead of the old "Flat 'This Week' list") and one new Release 1 story ("Copy last week's plan"). `.jeff/TASKS.md` has 9 existing tasks across all activities, including two under 'Plan the week' (T4, T5) with statuses `In Progress` and `Pending` respectively.
+**Context:** `.jeff/STORY_MAP.md` was edited: 'Plan the week' now has two new stories tagged `· R2`: S15 "Drag recipes to day slots" (better than S5, the flat 'This Week' list) and S16 "Copy last week's plan". `.jeff/TASKS.md` has 9 existing tasks across all activities, including two under 'Plan the week' (T4, T5) with statuses `In Progress` and `Pending` respectively.
 
 **Claude's turn 1:** Read both files, identify what's affected.
 
-> "Located the 'Plan the week' column. Two existing tasks trace to it:
+> "Found 'Plan the week'. Two existing tasks trace to it:
 >
-> - **T4** — 'User can see saved recipes in a flat This Week list' (**In Progress**, source: old skeleton).
+> - **T4** — 'User can see saved recipes in a flat This Week list' (**In Progress**, source: S5, R1 skeleton).
 > - **T5** — 'User can remove a recipe from This Week' (**Pending**).
 >
-> The new skeleton story ('Drag recipes to day slots') is a bigger behaviour than T4. Two options:"
+> The new story S15 ('Drag recipes to day slots') is a bigger version of T4. Three options:"
 >
 > (AskUserQuestion)
 > - "Replace T4 (keep as In Progress, update criteria to match new story)"
@@ -26,8 +26,8 @@
 
 ```markdown
 ### T10: User can drag saved recipes onto day slots for the week
-**Source:** STORY_MAP.md > Plan the week > Drag recipes to day slots
-**Priority:** MVP (supersedes skeleton; T4 still ships as Release 1 behaviour)
+**Source:** STORY_MAP.md > Plan the week > Put dishes on days > S15
+**Release:** R2
 
 **Description:**
 Once a user has saved recipes this week, they can drag each recipe card onto a specific day of the week (Mon–Sun). Each day can hold multiple recipes.
@@ -46,8 +46,8 @@ Once a user has saved recipes this week, they can drag each recipe card onto a s
 - Linked to Emerging Pattern EP2 in INSIGHTS.md ("users who plan by day retain better") — prioritise after T4.
 
 ### T11: User can copy last week's plan into this week
-**Source:** STORY_MAP.md > Plan the week > Copy last week's plan
-**Priority:** Release 1
+**Source:** STORY_MAP.md > Plan the week > Start from last week > S16
+**Release:** R2
 
 **Description:**
 On the 'This Week' screen, the user can tap 'Copy last week' to duplicate their previous week's day-slot assignments into the current week. The copy respects which recipes are still available in their saved list.

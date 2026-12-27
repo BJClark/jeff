@@ -22,7 +22,7 @@ Usage:
 What it installs (into ~/.cursor/rules/ or ./.cursor/rules/):
   jeff.mdc            Always-on umbrella rule (command reference + workflow)
   jeff-<skill>.mdc    One on-demand rule per skill (init, map, opportunity,
-                      hypothesis, research, bdd, issues, help). Each carries
+                      hypothesis, research, bdd, issues, learn, help). Each carries
                       its own description so Cursor loads it when relevant.
 
 Options:

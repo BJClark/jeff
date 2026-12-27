@@ -1,12 +1,12 @@
-# Example: Walking skeleton → MVP GitHub issues
+# Example: Filing a release's walking skeleton as GitHub issues
 
 **User says:** "Create GitHub issues from the walking skeleton."
 
-**Context:** `.jeff/STORY_MAP.md` has the 6-column backbone and walking skeleton for a meal-planner app. `.jeff/OPPORTUNITIES.md` and `.jeff/HYPOTHESES.md` exist and have some relevant content. No issues have been generated before — `.jeff/issues/` doesn't exist yet.
+**Context:** `.jeff/STORY_MAP.md` has six activities for a meal-planner app and a release, R1 ("New users end week one with a shopping list"), whose walking skeleton line lists six stories. `.jeff/OPPORTUNITIES.md` and `.jeff/HYPOTHESES.md` exist and have some relevant content. No issues have been generated before — `.jeff/issues/` doesn't exist yet.
 
 **Claude's turn 1:** Parse, confirm target.
 
-> "Read `STORY_MAP.md`. Six walking-skeleton stories (one per activity):
+> "Read `STORY_MAP.md`. R1's walking skeleton is six stories, one per activity:
 >
 > 1. Email + password signup
 > 2. One dietary question (skippable)
@@ -24,16 +24,17 @@
 ```
 Issue 1 of 6
 Title: User can sign up with email and password
-Source: STORY_MAP.md > Sign in > Email + password signup
-Labels: jeff, mvp
+Source: STORY_MAP.md > Sign in > Set up an account > S1
+Labels: jeff, release-1, walking-skeleton
 ---
 ## Summary
-A new user arriving via share link can create an account with their email address and a password, and is taken into the onboarding flow. This is the entry point for the MVP.
+A new user arriving via share link can create an account with their email address and a password, and is taken into the onboarding flow. Everything else in R1 comes after it.
 
 ## Context
-- **Source:** STORY_MAP.md > Sign in > Email + password signup
-- **Priority:** MVP
-- **Why this matters:** The walking-skeleton flow depends on users being able to reach onboarding. Without signup, no other skeleton behaviour is reachable.
+- **Who:** New user, sent a link by a friend
+- **Where in their journey:** Sign in › Set up an account
+- **Release:** R1: new users end week one with a shopping list (walking skeleton: build first)
+- **Source:** STORY_MAP.md > Sign in > Set up an account > S1
 
 ## Acceptance Criteria
 - [ ] The signup form shows fields for email and password and a 'Create account' button.
@@ -43,15 +44,14 @@ A new user arriving via share link can create an account with their email addres
 - [ ] On success, the user is routed to the first onboarding screen.
 
 ## Notes
-- Social login is explicitly out of scope (Future).
-- No email verification in MVP (Release 1 concern).
+- Social login and email verification are out of scope (Later).
 ```
 
 *(Issues 2–6 follow in the same format; omitted here for brevity.)*
 
 **Claude's turn 3:** Ask for confirmation.
 
-> "Six drafts shown. Labels applied: `jeff` + `mvp` on all.
+> "Six drafts shown. Labels: `jeff`, `release-1` and `walking-skeleton` on all.
 >
 > Proceed to create? Or adjust any first?"
 
@@ -61,12 +61,12 @@ A new user arriving via share link can create an account with their email addres
 
 ```bash
 gh auth status                                    # ✓ authenticated
-gh label list | grep -E '^(jeff|mvp)$'            # both labels exist
+gh label list | grep -E '^(jeff|release-1|walking-skeleton)'   # all exist
 gh issue list --search "sign up in:title" --state open --limit 5
 #   → no matches
-gh issue create --title "User can sign up with email and password" --body "..." --label "jeff" --label "mvp"
+gh issue create --title "User can sign up with email and password" --body "..." --label "jeff" --label "release-1" --label "walking-skeleton"
 #   → https://github.com/scidept/meal-planner/issues/13
-gh issue create --title "User can answer one dietary question during onboarding" --body "..." --label "jeff" --label "mvp"
+gh issue create --title "User can answer one dietary question during onboarding" --body "..." --label "jeff" --label "release-1" --label "walking-skeleton"
 #   → https://github.com/scidept/meal-planner/issues/14
 # ... (4 more)
 ```
@@ -82,14 +82,16 @@ gh issue create --title "User can answer one dietary question during onboarding"
 > - #17 — User can view saved recipes as a flat list
 > - #18 — User can generate a combined shopping list
 >
-> Wrote the batch record to `.jeff/issues/batch-2026-04-16.md` — commit that with your changes."
+> Wrote the batch record to `.jeff/issues/batch-2026-04-16.md` — commit that with your changes.
+>
+> Shall I add the issue numbers to the stories on the map? Then the next run will skip them."
 
 **Claude writes `.jeff/issues/batch-2026-04-16.md`:**
 
 ```markdown
 # Batch created 2026-04-16
 
-Source: STORY_MAP.md (walking skeleton).
+Source: STORY_MAP.md (R1, walking skeleton).
 
 | # | Title | URL |
 |---|-------|-----|
@@ -100,7 +102,7 @@ Source: STORY_MAP.md (walking skeleton).
 | 17 | User can view saved recipes as a flat list | https://github.com/scidept/meal-planner/issues/17 |
 | 18 | User can generate a combined shopping list | https://github.com/scidept/meal-planner/issues/18 |
 
-Labels applied: jeff, mvp (all).
+Labels applied: jeff, release-1, walking-skeleton (all).
 ```
 
 **What to notice:** Three correct defaults. (1) `--dry-run` first, even though the user asked to "create" — the drafts were shown before creation for a final gate. (2) Before creating, Claude verified `gh auth`, ensured labels existed, and ran duplicate-title searches. (3) After creation, a dated record was written to `.jeff/issues/` so the team has a permanent log of what came from which batch.

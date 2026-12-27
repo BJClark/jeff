@@ -5,7 +5,7 @@ Based on Teresa Torres, *Continuous Discovery Habits* (Product Talk, 2021). The 
 ## The four layers
 
 ### Desired outcome (trunk)
-A measurable, team-influenceable business or user result. "Increase weekly active users by 20%" works; "Ship the mobile app" doesn't. The outcome is the only reason the tree exists — everything below is in service of moving this number.
+A measurable result the team can influence. Keep two things apart: the **user outcome** (what people can do now that they couldn't) and the **business impact** that follows from it. The team can only build for the first. "Increase weekly active users by 20%" works; "Ship the mobile app" doesn't. The outcome is the only reason the tree exists — everything below is in service of moving this number.
 
 Outcome hygiene:
 - **Measurable.** There's a number and a direction.
@@ -21,6 +21,8 @@ Each opportunity gets:
 
 ### Solutions (sub-branches)
 Candidate ways to address an opportunity. The rule: **at least three solutions per opportunity, generated before any are evaluated**. This is the single most important move in Torres' method — it defeats solution fixation.
+
+At least one of them shouldn't be software. A phone call, a printed sheet or a changed rule is often cheaper, and thinking of one shows what the software would have to beat.
 
 A single solution isn't a choice; it's a commitment. Three solutions (even if two are obviously worse) force the team to reason about trade-offs.
 
@@ -45,6 +47,7 @@ A/B tests feel rigorous but take weeks of traffic and engineering. Concierge and
 
 ## Relation to other jeff artifacts
 
-- `STORY_MAP.md` — the backbone/activities inform which opportunities even make sense to discover.
+- `STORY_MAP.md` — its frame supplies the outcome, its steps show where an opportunity bites, and a chosen solution becomes stories on it.
+- `research/JOURNEY.md` — the pains and workarounds in how people manage today are opportunities with evidence attached.
 - `HYPOTHESES.md` — an experiment in the OST usually gets formalised as a hypothesis once it's scheduled.
 - `research/INSIGHTS.md` — synthesised patterns become evidence rows on opportunities.

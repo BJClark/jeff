@@ -46,7 +46,7 @@
 > - P3 pain point: 'Shopping list doesn't de-duplicate.'
 > - P4 pain point: 'Ended up buying 3 lbs of tomatoes because the list didn't combine.'
 >
-> **Implication**: De-duplication belongs in walking skeleton or Release 1, not Future. Update `STORY_MAP.md` to pull de-duplication up from Future if it's currently there.
+> **Implication**: De-duplication may belong in the next release. Check it against that release's goal with `/jeff:map releases`.
 >
 > Confirm?"
 
@@ -77,7 +77,7 @@
 ### I2 — Shopping-list de-duplication is table stakes
 - **Pattern**: Users expect de-duplication as a default, not a premium feature.
 - **Evidence**: P2, P3, P4 pain points (unprompted).
-- **Implication**: Pull de-duplication into walking skeleton or Release 1. Update STORY_MAP.md.
+- **Implication**: Consider de-duplication for the next release; check against its goal.
 
 ## Emerging Patterns
 
@@ -90,6 +90,6 @@
 
 > "Two updates to propose:
 > 1. **I1** reinforces O3 in `OPPORTUNITIES.md` — I can add this as an Evidence row on O3. Want me to?
-> 2. **I2** suggests pulling shopping-list de-duplication from Future into Release 1 in `STORY_MAP.md`. That's a `/jeff:map` decision — want me to flag it there?"
+> 2. **I2** suggests moving shopping-list de-duplication from Later into R1 in `STORY_MAP.md`. That's a `/jeff:map` decision — want me to flag it there?"
 
 **What to notice:** Three moves that matter. First, pattern threshold — 3 sources passed; 2 sources went to Emerging Patterns, not Key Insights. Second, scope note on I1 ("home-cook segment only") keeps the insight from over-generalising. Third, Claude *proposed* the OST and story map updates rather than silently making them — cross-file edits need visible approval.

@@ -8,8 +8,8 @@
     {
       "name": "jeff",
       "source": "./",
-      "description": "Product discovery skills — User Story Mapping (Patton), Opportunity Solution Trees (Torres), Hypothesis-Driven Development (Klein). Eight /jeff:* commands scaffold, map, discover, validate, and ship discovery artifacts.",
-      "version": "0.3.0",
+      "description": "Product discovery skills — User Story Mapping (Patton), Opportunity Solution Trees (Torres), Hypothesis-Driven Development (Klein). Nine /jeff:* commands to frame, map, discover, test, hand over, and learn from each release.",
+      "version": "0.4.0",
       "category": "workflow",
       "tags": ["product-discovery", "story-mapping", "ost", "hypothesis"],
       "strict": true

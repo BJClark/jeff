@@ -1,29 +1,23 @@
-# Example: Detecting and handling an existing `.jeff/`
+# Example: Topping up an existing `.jeff/`
 
 **User says:** "Init jeff here."
 
-**Context:** `.jeff/` already exists. `.jeff/STORY_MAP.md` has real content (a populated backbone, not just template placeholders).
+**Context:** `.jeff/` was created by an older version of jeff. `STORY_MAP.md` and `OPPORTUNITIES.md` have real content. There is no `QUESTIONS.md`, `LEARNINGS.md`, `research/JOURNEY.md` or glossary, and the project has no `research/glossary/`.
 
-**Claude's turn 1:** Detect the existing scaffold and check whether it contains real work.
+**Claude's turn 1:** Read `config.yaml`, compare against the template list, and ask.
 
-> "`.jeff/` already exists here, and `STORY_MAP.md` has real content (backbone is populated). Reinitializing will **not** overwrite your work, but I want to confirm intent before touching anything."
-
-**Claude asks via AskUserQuestion:**
-- "Reinitialize `.jeff/`?"
-  - Options: "No, leave it alone" / "Yes, but preserve my edits" / "Yes, wipe and start over (I'll delete `.jeff/` myself first)"
-
-**User's answer:** "Yes, but preserve my edits."
-
-**Claude's turn 2:** For each template file, read the existing version. If it matches the template (only contains HTML comments and scaffold structure), rewrite from template. If it contains real content, skip.
-
-> "Checked all 8 files:
-> - `STORY_MAP.md` — has content, keeping.
-> - `OPPORTUNITIES.md` — has content, keeping.
-> - `HYPOTHESES.md` — template only, refreshed.
-> - `TASKS.md` — template only, refreshed.
-> - `config.yaml` — refreshed (project_name and created preserved).
-> - `research/*` — all template only, refreshed.
+> "`.jeff/` is already here, so I won't change anything in it. Five files from newer versions of jeff are missing:
+> - `QUESTIONS.md`: questions you've parked
+> - `LEARNINGS.md`: what each release taught you
+> - `research/JOURNEY.md`: how people do this today
+> - `glossary/index.yml` and `glossary/discovery.yml`: the words your users and team use
 >
-> Reinit complete. Your discovery work is intact."
+> Add them?"
 
-**What to notice:** The destructive-action confirmation pattern — the skill asks before touching *any* file that might contain user work, and makes "wipe and start over" the user's responsibility (they delete `.jeff/` by hand). That way the skill cannot lose work even if asked wrong.
+**User's answer:** "Yes."
+
+**Claude's turn 2:** Writes only those five, using the `project_name` already in `config.yaml`.
+
+> "Added five files; everything else is as it was. Your story map uses the older table layout. It still works everywhere, and `/jeff:map` can convert it when you next open it."
+
+**What to notice:** Nothing that exists gets rewritten, not even a file that looks like an untouched template, so no judgement call can lose someone's notes. A user who really wants a clean start deletes `.jeff/` themselves first.

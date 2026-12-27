@@ -71,3 +71,27 @@
 **Why it's bad.** The team can't move the metric — the tree will produce frustration, not progress.
 
 **Redirect.** Find a downstream outcome the team *can* move. "What metric upstream of revenue is within our control?"
+
+## Every solution is software
+
+**Detection.** Three candidates, three features.
+
+**Why it's bad.** The comparison is between sizes of the same idea, and the cheapest answer never comes up.
+
+**Redirect.** "How would you help one person with this tomorrow, without building anything?" Record that as a candidate.
+
+## Outcome and impact blurred
+
+**Detection.** The outcome is a business number ("retention up 10%") and nobody can say what users would be doing differently.
+
+**Why it's bad.** Nothing tells the team what to build. Many things could move the number, including bad ones.
+
+**Redirect.** "What would people be doing more of if that number went up?" That's the outcome; the number is the impact.
+
+## Parked ideas deleted
+
+**Detection.** After choosing, the user wants to clear the others out.
+
+**Why it's bad.** Someone will suggest them again, and nobody will remember why not.
+
+**Redirect.** Mark them `Parked` with the reason and what would bring them back.
