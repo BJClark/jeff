@@ -37,7 +37,7 @@ What should the team *do differently* because of this? This is where insights ea
 
 Good implications:
 - "De-prioritise algorithmic recommendations; invest in curation instead. Specifically, update Opportunity O3 evidence and mark Solution A (rec engine) lower priority."
-- "Add shopping-list consolidation to Release 1 instead of Future — users treat it as table stakes."
+- "Move shopping-list consolidation from Later into R1 — users treat it as table stakes."
 
 Anti-pattern:
 - "Users are overwhelmed by too many recipes." → Observation, not an implication. What do we *do*?

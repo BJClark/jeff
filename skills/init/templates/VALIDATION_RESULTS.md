@@ -6,6 +6,7 @@ Document experiment outcomes to build organizational learning.
 
 ## Experiments
 
+<!--
 ### Experiment: [Name] - [Date]
 
 **Hypothesis:** [Link to H# in HYPOTHESES.md]
@@ -31,7 +32,4 @@ Document experiment outcomes to build organizational learning.
 
 **Next Steps:**
 -
-
----
-
-<!-- Add new experiments below -->
+-->

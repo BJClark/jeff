@@ -56,13 +56,13 @@
 
 **Redirect.** Before creating a new task, search existing tasks for overlap (similar title, same Source path). If found, propose updating the existing task rather than creating a new one.
 
-## Priority drift from story map
+## Release drift from story map
 
-**Detection.** Story is in walking skeleton (MVP), but the task gets Release 1 priority, or vice versa.
+**Detection.** The story is tagged `· R1` on the map, but the task says R2, or a story on the walking skeleton line loses its `(skeleton)`.
 
-**Why it's bad.** Acceptance criteria tasks are derived — if priorities diverge from the source map, the two files disagree about what's MVP.
+**Why it's bad.** Acceptance criteria tasks are derived — if they diverge from the map, the two files disagree about what ships when.
 
-**Redirect.** Priority always follows the source. If the user thinks the priority is wrong, update the story map first, then regenerate.
+**Redirect.** The release always follows the map. If the user thinks it's wrong, update the story map first, then regenerate.
 
 ## Notes bloated into criteria territory
 
@@ -79,3 +79,19 @@
 **Why it's bad.** If T5's behaviour changes, this criterion becomes wrong without being updated. Cross-task references belong in dependencies (Notes), not criteria.
 
 **Redirect.** State the behaviour explicitly in the criterion. Reference T5 in Notes as "depends on T5 being complete" if relevant.
+
+## Skeleton task that's too finished
+
+**Detection.** A task marked `R1 (skeleton)` has eight criteria covering every error state.
+
+**Why it's bad.** The skeleton is there to get something running end to end early. If every piece has to be finished first, that comes last.
+
+**Redirect.** Keep the criteria without which it doesn't work at all. Move the rest under "Before R1 ships:" in the same task, so they aren't lost.
+
+## Tasks for a release with no goal
+
+**Detection.** The release has stories but no **Outcome** or **Measure**.
+
+**Why it's bad.** Nobody can tell when it's done, or later whether it worked.
+
+**Redirect.** Say what's missing and offer `/jeff:map releases`. If the user wants tasks anyway, write them and note the gap once in the summary.

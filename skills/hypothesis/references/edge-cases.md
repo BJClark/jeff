@@ -63,3 +63,23 @@
 **Why it's bad.** A hypothesis that's been stale for a month is either solved in the team's head without being recorded, or forgotten. Either way the list is lying.
 
 **Redirect.** For each stale entry: "Are we still testing this, or is it effectively deprecated?" If deprecated, move to an `## Abandoned` section with a note about why.
+
+## The test that changes nothing
+
+**Detection.** "If it works we build it; if it doesn't, we build it anyway."
+
+**Why it's bad.** It costs time and decides nothing.
+
+**Redirect.** Drop the test, or find the result that would change their mind.
+
+## All fives
+
+**Detection.** The user rates everything 5 in the confidence check.
+
+**Redirect.** Pick the one the idea leans on most. "What have you seen that puts that at 5?" If there's evidence, it's a fact: record the source. If not, ask again.
+
+## Testing what's already known
+
+**Detection.** The interviews or usage data already answer it.
+
+**Redirect.** Mark the assumption `True` or `False` with that source and move to the next one.

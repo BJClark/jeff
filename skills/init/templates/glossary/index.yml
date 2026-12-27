@@ -1,0 +1,5 @@
+schemes:
+  - scheme: discovery
+    file: discovery.yml
+    title: Discovery
+    authority: discovery

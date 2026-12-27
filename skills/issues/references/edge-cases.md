@@ -6,7 +6,7 @@
 
 **Why it's bad.** GitHub fills up with `<!-- Activity 1 -->` as issue titles. Nobody benefits.
 
-**Redirect.** Detect placeholder patterns (`<!--`, `_`, empty cells) and skip them silently. If every cell is a placeholder, tell the user to populate the artifact first.
+**Redirect.** Skip anything inside `<!-- -->`, `_not yet_`, and empty table cells. If there's nothing else, tell the user to populate the artifact first.
 
 ## Silently creating without dry-run
 
@@ -38,15 +38,15 @@
 
 **Why it's bad.** Floods the team, dilutes prioritisation, makes triage painful. Also makes any mistake painful to reverse.
 
-**Redirect.** Warn the user. Offer: "Want to file just MVP (~6) first and come back for Release 1 later?" Let them override if they insist.
+**Redirect.** Warn the user. Offer: "Want to file just the walking skeleton (4) and come back for the rest of R1 later?" Let them override if they insist.
 
-## Priority labels not matching artifact priority
+## Release labels not matching the map
 
-**Detection.** Walking-skeleton story gets `release-1` label, or vice versa.
+**Detection.** A story tagged `· R2` gets the `release-1` label, or a skeleton story is missing `walking-skeleton`.
 
 **Why it's bad.** The team filters by label and gets the wrong scope.
 
-**Redirect.** Priority always follows the source. If the user wants different prioritisation, they should change the source artifact first.
+**Redirect.** The release always follows the map. If the user wants something different, change the map first.
 
 ## Issue body bloated with research
 
@@ -71,3 +71,11 @@
 **Why it's bad.** Issues end up in the wrong place. Hard to move.
 
 **Redirect.** Before creating, print the target: "Creating issues in `owner/name`. Confirm?" If they say wrong, ask for `--repo owner/name`.
+
+## Filing the whole map
+
+**Detection.** The user asks for issues for every release, or for `· Later` stories.
+
+**Why it's bad.** R1 will change what R2 should be. Issues for later releases go stale, and closing them feels like dropping work.
+
+**Redirect.** "I'd file R1 now. The rest is safe on the map until R1 has taught you something."

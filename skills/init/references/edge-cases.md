@@ -1,12 +1,16 @@
 # jeff:init — Edge Cases
 
-## Reinitializing a working `.jeff/`
+## Running init on a working `.jeff/`
 
-If the user has been using jeff for weeks, their `STORY_MAP.md` / `OPPORTUNITIES.md` / `HYPOTHESES.md` contain real work, not template placeholders. **Never overwrite a non-template file.**
+If the user has been using jeff for weeks, their files contain real work. **Never overwrite a file that exists.** Init on an existing `.jeff/` only adds what's missing.
 
-Detection: read the file; if it contains HTML comments like `<!-- TODO -->` and no user-written prose, it's still a template. Otherwise, it has real content — preserve it.
+If the user wants a fresh `.jeff/`, they delete it themselves first. Don't be the skill that loses their discovery notes.
 
-If the user wants a fresh `.jeff/`, make them delete it explicitly first. Don't be the skill that loses their discovery notes.
+An old story map (tables under `## Walking Skeleton (MVP)` and `## Ribs`) is not init's business. Mention that `/jeff:map` can convert it, and leave it alone.
+
+## The project gains a `research/glossary/` later
+
+`.jeff/glossary/` was scaffolded first, then someone added `research/glossary/`. The other skills check each time they write, so new terms go to `research/glossary/`. If init runs again, point out that `.jeff/glossary/` still holds the older terms and ask what the user wants to do with them. Don't move them unasked.
 
 ## Running inside a monorepo
 

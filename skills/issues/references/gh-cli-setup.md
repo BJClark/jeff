@@ -56,7 +56,7 @@ gh issue create \
   --title "TITLE" \
   --body "BODY" \
   --label "jeff" \
-  --label "mvp"
+  --label "release-1"
 ```
 
 Capture the URL from the output. If creation fails (network, permissions, invalid label), report the failure and continue with the rest of the batch — don't abort the whole run.
@@ -67,8 +67,8 @@ Capture the URL from the output. If creation fails (network, permissions, invali
 
 ```bash
 gh label create jeff --color 5319E7 --description "Generated from jeff discovery artifacts"
-gh label create mvp --color E11D48 --description "Walking skeleton (MVP scope)"
 gh label create release-1 --color 2563EB --description "Release 1 scope"
+gh label create walking-skeleton --color E11D48 --description "Build first: runs end to end"
 gh label create opportunity --color 7C3AED --description "Opportunity Solution Tree candidate"
 gh label create experiment --color F59E0B --description "Hypothesis experiment"
 ```

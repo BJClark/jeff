@@ -17,17 +17,21 @@ mkdir -p .jeff/research .jeff/issues
 
 **Claude's turn 2:** Confirm.
 
-> "Initialized **meal-planner**. Created 8 template files:
+> "Initialized **meal-planner**. Created:
 >
 > - `.jeff/config.yaml`
 > - `.jeff/STORY_MAP.md`
 > - `.jeff/OPPORTUNITIES.md`
 > - `.jeff/HYPOTHESES.md`
 > - `.jeff/TASKS.md`
+> - `.jeff/QUESTIONS.md`
+> - `.jeff/LEARNINGS.md`
 > - `.jeff/research/USER_INTERVIEWS.md`
+> - `.jeff/research/JOURNEY.md`
 > - `.jeff/research/INSIGHTS.md`
 > - `.jeff/research/VALIDATION_RESULTS.md`
+> - `.jeff/glossary/index.yml` and `discovery.yml`
 >
-> Next: try `/jeff:map` to start mapping the user journey, or `/jeff:help` for the full command list."
+> Next: `/jeff:map` to frame the problem and map the journey. If you have a brief or notes already, hand them over and it'll start from those."
 
 **What to notice:** No AskUserQuestion was needed because there was nothing to confirm. Scaffolding is only interactive when something's at risk (existing `.jeff/`, weird directory). Silent on the happy path.

@@ -1,92 +1,90 @@
 ---
 name: help
-description: Show the jeff product-discovery command reference and typical workflow for new users. Use when someone is new to jeff, wants to know what commands are available, or asks for a workflow overview. Triggers on 'what can jeff do', 'how do I use jeff', 'jeff help', 'jeff overview', 'list jeff commands'.
+description: Say where a jeff project stands and what to do next, or show the jeff command reference and workflow. Use when someone is new to jeff, comes back to a project after a break, asks what to do next, or wants to know what commands are available. Triggers on 'what can jeff do', 'how do I use jeff', 'jeff help', 'jeff overview', 'list jeff commands', 'where are we', 'what's next', 'where did we leave off'.
 allowed-tools:
   - Read
+  - Glob
 ---
 
 ## When to use
 - User is new to jeff and asks what it can do.
+- User asks "where are we?" / "what's next?" / "where did we leave off?"
 - User wants a list of available `/jeff:*` commands.
-- User asks for the typical workflow or "where do I start".
 
 ## Inputs
-- None.
+- `.jeff/`, if it exists. Read-only: this skill changes nothing.
 
 ## Workflow
 
-Display the content below. If the user wants more depth on a specific area, point them at `references/workflow-overview.md` rather than inlining the full detail.
+1. **Look for `.jeff/`.** Not there → show **What jeff is** and **Commands** below, and suggest `/jeff:init`. There → go on.
+
+2. **If they asked only for the command list,** show **Commands** and stop.
+
+3. **Read the project's state.** Ignore placeholders and HTML comments. Check:
+
+   | File | What to find out |
+   |---|---|
+   | `STORY_MAP.md` | Is it framed? Mapped? Which releases exist, and their status? Older table layout? |
+   | `HYPOTHESES.md` | Open assumptions with confidence ≤ 3 and cost H. Untested or finished-but-unrecorded hypotheses |
+   | `OPPORTUNITIES.md` | Opportunities without evidence; solutions chosen |
+   | `research/` | How many interviews; insights; today's journey |
+   | `TASKS.md`, `issues/` | What's been handed over |
+   | `LEARNINGS.md` | Which releases have been looked back at |
+   | `QUESTIONS.md` | Open questions that matter now |
+
+4. **Say where they are** in a few lines, in plain words and with what's been decided, not a list of files: "R1 is sliced and has tasks. It rests on A1, which you gave a 2, and nobody has tested it. Two questions are waiting."
+
+5. **Suggest one next step,** and why. Take the first of these that fits:
+
+   | If | Suggest |
+   |---|---|
+   | A release has shipped and has no entry in `LEARNINGS.md` | `/jeff:learn` |
+   | A test has finished and isn't recorded | `/jeff:hypothesis` with its ID |
+   | The next release rests on an untested assumption with low confidence and high cost | `/jeff:hypothesis risks` |
+   | The next release is sliced but has no tasks or issues | `/jeff:bdd`, or `/jeff:issues` to go straight to GitHub |
+   | There are stories but no release | `/jeff:map releases` |
+   | There's a frame but no backbone, or a backbone but no stories | `/jeff:map` |
+   | There are three or more interviews and no insights | `/jeff:research insight` |
+   | There's a problem with evidence and no solution yet | `/jeff:opportunity` |
+   | Nothing is known about how people do this today | `/jeff:research journey`, or an interview |
+   | Everything is still a template | `/jeff:map`, with any brief or notes they have |
+
+   Then name at most two other things they could do. The order is a suggestion: any command works at any time.
 
 ---
 
-### Jeff — Product Discovery Skills
+### What jeff is
 
-Jeff is a set of skills for AI-assisted product discovery, combining three frameworks:
+A set of skills for product discovery, from a rough problem to a shipped release and back again. It combines three approaches:
 
-- **User Story Mapping** (Jeff Patton) — map the user's journey before the feature backlog.
-- **Opportunity Solution Trees** (Teresa Torres) — connect outcomes to customer opportunities to solutions to experiments.
-- **Hypothesis-Driven Development** (Laura Klein) — turn risky assumptions into falsifiable, measurable hypotheses.
+- **User Story Mapping** (Jeff Patton) — tell the story of people using the product before listing features.
+- **Opportunity Solution Trees** (Teresa Torres) — connect outcomes to customer needs to solutions to experiments.
+- **Hypothesis-Driven Development** (Laura Klein) — turn risky assumptions into tests with a number attached.
 
 ### Commands
 
 | Command               | What it does                                                     |
 |-----------------------|------------------------------------------------------------------|
-| `/jeff:init`          | Scaffold `.jeff/` with artifact templates (run this first).     |
-| `/jeff:map`           | Create or update the user story map (backbone, skeleton, ribs). |
-| `/jeff:opportunity`   | Build or review an Opportunity Solution Tree.                    |
-| `/jeff:hypothesis`    | Create, update, or review testable hypotheses.                   |
-| `/jeff:research`      | Capture user interviews or synthesise insights.                  |
-| `/jeff:bdd`           | Generate tasks with Gherkin-style acceptance criteria.           |
-| `/jeff:issues`        | Generate GitHub issues from the discovery artifacts.             |
-| `/jeff:help`          | Show this reference.                                             |
+| `/jeff:init`          | Set up `.jeff/`, or add newer files to an older one.             |
+| `/jeff:map`           | Frame the problem, map the journey, slice releases.              |
+| `/jeff:research`      | Log interviews, map how people do it today, draw out insights.   |
+| `/jeff:opportunity`   | Explore needs and compare solutions.                             |
+| `/jeff:hypothesis`    | Find the riskiest assumptions and test them.                     |
+| `/jeff:bdd`           | Turn a release into tasks with acceptance criteria.              |
+| `/jeff:issues`        | Create GitHub issues.                                            |
+| `/jeff:learn`         | Look back at a release and feed it into the next.                |
+| `/jeff:help`          | Where you are, what's next, and this list.                       |
 
-### Typical workflow
-
-```
-/jeff:init → /jeff:map → /jeff:opportunity → /jeff:hypothesis → /jeff:bdd → /jeff:issues
-             ↑                                                                          |
-             └──── /jeff:research (ongoing, feeds all the above) ──────────────────────┘
-```
-
-1. **Start**: `/jeff:init` scaffolds `.jeff/` in your project.
-2. **Map**: `/jeff:map` walks you through backbone → walking skeleton → ribs.
-3. **Discover**: `/jeff:research interview` captures user interviews; `/jeff:research insight` synthesises patterns.
-4. **OST**: `/jeff:opportunity` turns insights into opportunities and candidate solutions.
-5. **Validate**: `/jeff:hypothesis` formalises risky assumptions as experiments.
-6. **Ship**: `/jeff:bdd` for tasks with acceptance criteria, or `/jeff:issues` to push straight to GitHub.
-
-### Artifacts
-
-After `/jeff:init`, your project has:
+### How they fit together
 
 ```
-.jeff/
-├── config.yaml                 # project settings
-├── STORY_MAP.md                # backbone, walking skeleton, ribs
-├── OPPORTUNITIES.md            # outcome → opportunities → solutions → experiments
-├── HYPOTHESES.md               # active / validated / invalidated
-├── TASKS.md                    # BDD tasks with acceptance criteria
-├── research/
-│   ├── USER_INTERVIEWS.md      # per-interview notes
-│   ├── INSIGHTS.md             # synthesised patterns
-│   └── VALIDATION_RESULTS.md   # experiment outcomes
-└── issues/                     # GitHub batch records
+/jeff:init → /jeff:map → /jeff:hypothesis → /jeff:bdd or /jeff:issues → ship → /jeff:learn
+                 ↑              ↑                                                    |
+                 └──────────────┴──────────── what you learned ─────────────────────┘
+
+/jeff:research and /jeff:opportunity feed the map whenever you know more, or need more ideas.
 ```
-
-Each artifact builds on the previous ones — the story map informs opportunities, opportunities surface hypotheses, and all three feed task and issue generation.
-
-### Want more detail on any area?
-
-Ask. Each skill has companion reference files and worked examples:
-
-- `skills/map/` — story mapping with Patton's methodology.
-- `skills/opportunity/` — OST with experiment method comparisons.
-- `skills/hypothesis/` — hypothesis formula, validation methods.
-- `skills/research/` — interview protocol, insight formula.
-- `skills/bdd/` — acceptance criteria quality rules.
-- `skills/issues/` — GitHub issue template and gh CLI setup.
-
-Or load the expanded workflow in `references/workflow-overview.md`.
 
 ## More
 - Expanded workflow overview and methodology pointers: `references/workflow-overview.md`
+- How every skill works with people and evidence, and what the IDs mean: `references/working-rules.md`

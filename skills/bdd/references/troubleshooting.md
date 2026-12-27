@@ -6,7 +6,7 @@ Send user to `/jeff:init`.
 
 ## Story map is empty (only placeholders)
 
-Tell the user: "The story map has no real stories yet. Run `/jeff:map` to populate the backbone, walking skeleton, or ribs first."
+Tell the user: "The story map has no real stories yet. Run `/jeff:map` first."
 
 ## Tech-shaped task titles
 
@@ -28,9 +28,9 @@ Remove mentions of specific frameworks, database schemas, API shapes, class name
 
 If a new story overlaps an existing task, don't create a duplicate. Add a note to the existing task: "Updated from STORY_MAP.md on [date] — [what changed]." Or propose merging the two stories in the map.
 
-## Priority mismatch
+## The user wants a task in a different release from its story
 
-A walking-skeleton story wants Release 1 priority, or vice versa. Don't silently override — ask: "Story is in the walking skeleton, so I've marked it MVP. Confirm or change?"
+Don't silently override — ask: "S5 is in R1 on the map. Move it to R2 there too?" The map changes first.
 
 ## User wants to regenerate but preserve statuses
 
@@ -38,4 +38,8 @@ Default behaviour: preserve statuses on existing tasks; only add new tasks for n
 
 ## Story map uses non-standard labels
 
-If the map has priority labels the skill doesn't recognise (P0/P1/P2 instead of MVP/R1/Future), ask: "Your story map uses P0/P1/P2. Map them as P0=MVP, P1=Release 1, P2=Future, or something else?"
+If the map has labels the skill doesn't recognise (P0/P1/P2 instead of R1/R2/Later), ask: "Your story map uses P0/P1/P2. Read them as P0 = R1, P1 = R2, P2 = Later, or something else?"
+
+## Story map uses the older tables
+
+Read it as it is: walking skeleton → `R1 (skeleton)`, Release 1 → `R1`, Future → `Later`. Don't convert it from here.

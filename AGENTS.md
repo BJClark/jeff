@@ -4,33 +4,62 @@
 
 Jeff is a set of AI-assistant skills for product discovery. It combines three frameworks to help teams move from research to validated implementation:
 
-1. **User Story Mapping (Patton)** — Backbone (user activities) → Walking Skeleton (MVP slice) → Ribs (stories per activity)
+1. **User Story Mapping (Patton)** — Frame → Backbone (activities and steps) → Stories → Releases sliced by outcome, each with a walking skeleton to build first
 2. **Opportunity Solution Trees (Torres)** — Desired Outcome → Opportunities → Solutions → Experiments
-3. **Hypothesis-Driven Development (Klein)** — Assumption → Metric → Validation Method → Result
+3. **Hypothesis-Driven Development (Klein)** — Riskiest assumption → Metric → Validation Method → Result
 
 ## Available Commands
 
 | Command | What it does |
 |---------|-------------|
-| `/jeff:init` | Scaffold `.jeff/` directory with artifact templates |
-| `/jeff:map` | Create or update the user story map |
-| `/jeff:opportunity` | Build an Opportunity Solution Tree |
-| `/jeff:hypothesis` | Create and track testable hypotheses |
+| `/jeff:init` | Set up `.jeff/`, or add newer files to an older one |
+| `/jeff:map` | Frame the problem, map the journey, slice releases by outcome |
 | `/jeff:research interview` | Capture a user interview |
+| `/jeff:research journey` | Map how people get it done today |
 | `/jeff:research insight` | Synthesize insights across research |
-| `/jeff:bdd` | Generate BDD-style tasks with acceptance criteria |
+| `/jeff:opportunity` | Explore needs and compare solutions in an Opportunity Solution Tree |
+| `/jeff:hypothesis` | Find the riskiest assumptions, test them, record results |
+| `/jeff:bdd` | Turn a release into tasks with acceptance criteria |
 | `/jeff:issues` | Generate GitHub issues from artifacts |
-| `/jeff:help` | Show the command reference |
+| `/jeff:learn` | Look back at a shipped release and feed it into the next |
+| `/jeff:help` | Say where the project stands, what's next, and list the commands |
 
 ## Key Artifacts
 
 All artifacts live in the `.jeff/` directory:
 
-- `STORY_MAP.md` — The story map (backbone, walking skeleton, ribs)
-- `OPPORTUNITIES.md` — The opportunity solution tree
-- `HYPOTHESES.md` — Testable assumptions with validation plans
-- `TASKS.md` — BDD-style tasks with acceptance criteria
-- `research/` — Interview notes, insights, validation results
+```
+.jeff/
+├── config.yaml                 # Project settings
+├── STORY_MAP.md                # Frame, users, activities → steps → stories, releases
+├── OPPORTUNITIES.md            # Outcome → opportunities → solutions compared
+├── HYPOTHESES.md               # Assumptions, and the ones being tested
+├── TASKS.md                    # Tasks with acceptance criteria
+├── LEARNINGS.md                # What each release taught you
+├── QUESTIONS.md                # Questions parked until they matter
+├── research/
+│   ├── USER_INTERVIEWS.md      # Individual interview notes
+│   ├── JOURNEY.md              # How people do it today
+│   ├── INSIGHTS.md             # Synthesized patterns
+│   └── VALIDATION_RESULTS.md   # Experiment outcomes
+├── glossary/                   # The words users and the team use
+├── decisions/                  # One short file per decision worth remembering
+└── issues/                     # Records of generated issues
+```
+
+If the project has `research/glossary/`, terms go there and decisions in `research/decisions/`.
+
+A story on the map looks like `- **S4** Copy the whole plan into my week · R1`. The tag is its release; `· Later` means not now. A release's **Walking skeleton** line lists what to build first inside it. The walking skeleton is not the MVP.
+
+## Working Rules
+
+These hold for every skill:
+
+- **Start from what's there.** Offer a first version from what's written down, say which parts are guesses, and let the user correct it. Ask only about gaps, one question at a time.
+- **Save only what the user confirmed.**
+- **Facts have sources.** Ask "How do we know?" about claims that matter. No evidence means it's an assumption, with a confidence (1–5) and a cost if wrong (H/M/L).
+- **Park questions** in `QUESTIONS.md` with when they matter.
+- **Show knock-on changes** to other files before → after, and ask first.
 
 ## Architecture
 
@@ -38,28 +67,18 @@ Jeff follows the Claude Agent Skills layout with progressive disclosure. Each sk
 
 ```
 .claude-plugin/
-├── plugin.json                 # Plugin manifest (name: "jeff", points at commands/ and skills/)
+├── plugin.json                 # Plugin manifest (name: "jeff", points at skills/)
 └── marketplace.json            # Marketplace entry so `claude plugin install jeff@jeff` works
 
-commands/                       # Thin slash-command wrappers — invoke the matching skill
-├── init.md                     # → /jeff:init
-├── map.md                      # → /jeff:map
-├── opportunity.md
-├── hypothesis.md
-├── research.md
-├── bdd.md
-├── issues.md
-└── help.md
-
-skills/                         # Canonical Agent Skills (plugin-namespaced as jeff:<name>)
+skills/                         # One folder per skill; Claude Code exposes each as /jeff:<name>
 ├── init/
 │   ├── SKILL.md
-│   ├── references/             # troubleshooting, edge cases
+│   ├── references/             # ontology-format (terms and decisions), troubleshooting, …
 │   ├── examples/               # worked scenarios
 │   └── templates/              # artifact scaffolds copied into .jeff/
 ├── map/
 │   ├── SKILL.md
-│   ├── references/             # methodology (Patton), troubleshooting, edge cases
+│   ├── references/             # methodology (Patton), old-format, troubleshooting, edge cases
 │   └── examples/
 ├── opportunity/
 │   ├── SKILL.md
@@ -71,7 +90,7 @@ skills/                         # Canonical Agent Skills (plugin-namespaced as j
 │   └── examples/
 ├── research/
 │   ├── SKILL.md
-│   ├── references/             # interview-protocol, insight-formula, …
+│   ├── references/             # interview-protocol, journey-mapping, insight-formula, …
 │   └── examples/
 ├── bdd/
 │   ├── SKILL.md
@@ -81,9 +100,13 @@ skills/                         # Canonical Agent Skills (plugin-namespaced as j
 │   ├── SKILL.md
 │   ├── references/             # issue-template, gh-cli-setup, …
 │   └── examples/
+├── learn/
+│   ├── SKILL.md
+│   ├── references/             # reading-results, edge cases
+│   └── examples/
 └── help/
     ├── SKILL.md
-    └── references/workflow-overview.md
+    └── references/             # workflow-overview, working-rules (shared by every skill)
 
 install.sh                      # Shell installer for Cursor (Claude Code uses the plugin flow)
 ```

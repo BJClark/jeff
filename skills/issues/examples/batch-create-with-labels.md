@@ -7,8 +7,8 @@
 **Claude's turn 1:** Parse all three artifacts, count the batch.
 
 > "Full inventory:
-> - **MVP** (walking skeleton): 6 issues.
-> - **Release 1**: 9 issues.
+> - **R1, walking skeleton**: 6 issues.
+> - **R1, the rest**: 9 issues.
 > - **Opportunity** (untested solutions): 6 issues.
 > - **Experiment** (untested hypotheses): 4 issues.
 >
@@ -18,22 +18,22 @@
 
 **Claude's turn 2:** Warn and ask.
 
-> 1. **25 issues will flood your GitHub** — even with labels, the team will see 25 new issues at once. Consider splitting: MVP first (6), then Release 1 (9), then opportunity/experiment exploration (10). Each batch gives the team a chance to react.
+> 1. **25 issues will flood your GitHub** — even with labels, the team will see 25 new issues at once. Consider splitting: the skeleton first (6), then the rest of R1 (9), then opportunity/experiment exploration (10). Each batch gives the team a chance to react.
 > 2. **Two labels don't exist on the repo yet**: `opportunity` and `experiment`. I'll need to create them before applying.
 > 3. **I'll dupe-check each title against open issues** before creating. If a match exists from a prior run, I'll ask what to do.
 >
 > (AskUserQuestion)
 > - "Proceed with all 25"
-> - "Just MVP (6) — I'll do the rest later"
-> - "MVP + Release 1 (15) — skip opportunity/experiment for now"
+> - "Just the skeleton (6) — I'll do the rest later"
+> - "All of R1 (15) — skip opportunity/experiment for now"
 > - "Abort"
 
-**User:** "MVP + Release 1. Skip opportunity/experiment."
+**User:** "All of R1. Skip opportunity/experiment."
 
-**Claude's turn 3:** Create missing labels first (none needed for mvp/release-1 since they already exist, but verify).
+**Claude's turn 3:** Create missing labels first (none needed for release-1/walking-skeleton since they already exist, but verify).
 
 ```bash
-gh label list | grep -E '^(jeff|mvp|release-1)'
+gh label list | grep -E '^(jeff|release-1|walking-skeleton)'
 # → all three exist, good
 ```
 
@@ -43,7 +43,7 @@ gh label list | grep -E '^(jeff|mvp|release-1)'
 # Issue 1: "User can sign up with email and password"
 gh issue list --search "sign up with email in:title" --state open --limit 3 --json number,title
 # → [] empty, no dupes
-gh issue create --title "User can sign up with email and password" --body "..." --label "jeff" --label "mvp"
+gh issue create --title "User can sign up with email and password" --body "..." --label "jeff" --label "release-1" --label "walking-skeleton"
 # → https://github.com/scidept/meal-planner/issues/25
 
 # Issue 2: "User can answer one dietary question during onboarding"
@@ -86,12 +86,12 @@ gh issue list --search "dietary question onboarding in:title" --state open --lim
 ```markdown
 # Batch created 2026-04-16
 
-Source: STORY_MAP.md (MVP + Release 1 stories).
+Source: STORY_MAP.md (R1).
 
 ## Created
 | # | Title | URL | Source | Labels |
 |---|-------|-----|--------|--------|
-| 25 | User can sign up with email and password | https://.../25 | STORY_MAP.md > Sign in | jeff, mvp |
+| 25 | User can sign up with email and password | https://.../25 | STORY_MAP.md > Sign in > S1 | jeff, release-1, walking-skeleton |
 | 26 | ... | ... | ... | ... |
 ...
 

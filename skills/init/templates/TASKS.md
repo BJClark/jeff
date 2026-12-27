@@ -1,36 +1,30 @@
 # Implementation Tasks: {project_name}
 
 <!--
-Behavior-focused implementation tasks derived from product discovery artifacts.
-Generated from STORY_MAP.md and OPPORTUNITIES.md using 'jeff bdd'.
+Behaviour-focused tasks derived from the story map. Generated with /jeff:bdd.
+Status: Pending | In Progress | Done | Blocked
+Release: R1 (skeleton) | R1 | R2 | Later
 -->
 
 ## Task Overview
 
-| ID | Task | Priority | Source | Status |
-|----|------|----------|--------|--------|
-| | | | | |
-
-<!--
-Status: Pending | In Progress | Done | Blocked
-Priority: MVP | Release 1 | Future
--->
+| ID | Task | Release | Source | Status |
+|----|------|---------|--------|--------|
 
 ## Tasks
 
 <!--
-### T1: [Task Title]
-**Source:** STORY_MAP.md > [Activity] > [Story]
-**Priority:** MVP / Release 1 / Future
+### T1: [What the user can do]
+**Source:** STORY_MAP.md > [Activity] > [Step] > S1
+**Release:** R1 (skeleton)
 
 **Description:**
-[What needs to be accomplished]
+[Who this is for, what they accomplish, and why it matters]
 
 **Acceptance Criteria:**
-- [ ] The system should [behavior 1]
-- [ ] The system should [behavior 2]
-- [ ] When [condition], then [expected behavior]
+- [ ] The system should [behaviour]
+- [ ] When [condition], then [expected behaviour]
 
 **Notes:**
-[Business context, related opportunities]
+[Business context, opportunities, open assumptions]
 -->

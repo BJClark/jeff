@@ -30,7 +30,7 @@
 **Claude's turn 4:** Record the opportunity with evidence.
 
 ```markdown
-## Opportunity O1: Users drop off the preference wizard before finishing
+### O1: Users drop off the preference wizard before finishing
 - **Evidence:** I2 (12 interviews), wizard analytics shows 40% drop at step 3.
 - **Impact:** H — 2× retention for completers.
 ```
@@ -49,21 +49,25 @@
 
 ```markdown
 ## Desired Outcome
-Increase W1 retention from 18% to 30%.
+- **User outcome:** New users get enough out of their first week to come back for a second.
+- **Business impact:** more of them stay.
+- **Measure:** W1 retention, from 18% to 30%.
 
-## Opportunity O1: Users drop off the preference wizard
+## Opportunities
+
+### O1: Users drop off the preference wizard
 - **Evidence:** INSIGHTS.md I2 (12 interviews); analytics (40% drop at step 3).
 - **Impact:** H (2× retention for completers)
 
-### Solution A: Shorten wizard to 2 steps
+#### O1-A: Shorten wizard to 2 steps
 - **Assumption:** Steps 3–5 aren't necessary for good recommendations.
 - **Experiment:** Offline analysis of existing users — compare recommendation quality for completers vs. drop-offs. 1 day.
 
-### Solution B: Make every step skippable
+#### O1-B: Make every step skippable
 - **Assumption:** Users who currently drop off would skip instead of abandoning.
 - **Experiment:** Add skip buttons, measure completion rate for 1 week.
 
-### Solution C: Replace wizard with inline prompts
+#### O1-C: Replace wizard with inline prompts
 - **Assumption:** Users will answer preference questions later in context.
 - **Experiment:** Wizard of Oz — manually insert prompts into the app for 10 users, measure engagement.
 ```

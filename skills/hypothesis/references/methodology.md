@@ -19,6 +19,23 @@ A hypothesis with "will improve" is a coin flip. A hypothesis with "+15% convers
 ### Risk-proportionate
 The validation method matches the cost of being wrong. A Low-risk hypothesis ("the button should be blue") doesn't deserve a four-week A/B test. A High-risk hypothesis ("users will pay 3× the price") shouldn't be settled with a prototype.
 
+## Which assumption first
+
+Every idea rests on more assumptions than anyone can test. Two questions sort them: **how sure are we**, and **how bad is it if we're wrong?**
+
+| | Cheap to be wrong | Costly to be wrong |
+|---|---|---|
+| **Sure** | Go ahead | Go ahead, and keep an eye on it |
+| **Not sure** | Go ahead, find out by doing | **Test this first** |
+
+Five places to look: do we understand the **need**, will people **try** it, can they **use** it, can we **build** it, will they **stay**? A low number on any of them is worth one question: "What's behind that?"
+
+(The five-question check and the ranking adapt ideas from Jeff Patton's Story Mapping plugin.)
+
+## A test isn't a release
+
+A test answers a question as cheaply as possible and is thrown away. A release is something people get to keep using. Using a release to answer a question a test could have answered is the expensive way round. Some questions, like whether people stay, only a release can answer.
+
 ## The hypothesis formula
 
 > We believe that **[specific change]** will result in **[expected outcome]** for **[target users]**, which we'll measure by **[metric]** with a threshold of **[number]**.
@@ -30,6 +47,8 @@ Filled in:
 This structure forces every component to show up. Missing pieces are visible.
 
 ## Recording results
+
+Agree what you'll do for each result **before** the test runs. Afterwards, everyone has a result to defend.
 
 Every hypothesis ends in one of three statuses:
 

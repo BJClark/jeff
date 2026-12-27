@@ -36,7 +36,7 @@ Don't silently proceed. Show the user the existing issue and the new draft side 
 
 ## Batch of 20+ issues
 
-Warn the user: "Creating 20+ issues in one batch is noisy for your team. Suggest starting with MVP (~N issues) first, then Release 1 after the team has picked up the first batch." Offer to filter by priority.
+Warn the user: "Creating 20+ issues in one batch is noisy for your team. Suggest starting with the walking skeleton (~N issues), then the rest of the release after the team has picked up the first batch." Offer to filter.
 
 ## Some issues succeed, some fail
 
