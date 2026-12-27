@@ -1,6 +1,6 @@
 # gh CLI Setup — Auth, Repo Detection, Duplicate Search
 
-The `gh` CLI is the primary dependency for `--create`. If it's missing or misconfigured, stop before creating anything.
+For GitHub only; for Linear see `linear-setup.md`. The `gh` CLI is the primary dependency for `--create`. If it's missing or misconfigured, stop before creating anything.
 
 ## Installation
 

@@ -55,7 +55,7 @@ Uninstall: `~/tools/jeff/install.sh --uninstall --cursor --global` removes `jeff
 | `/jeff:opportunity` | Explore needs and compare solutions in an Opportunity Solution Tree |
 | `/jeff:hypothesis` | Find the riskiest assumptions, test them, record results |
 | `/jeff:bdd` | Turn a release into tasks with acceptance criteria |
-| `/jeff:issues` | Generate GitHub issues from artifacts |
+| `/jeff:issues` | Generate Linear or GitHub issues from artifacts |
 | `/jeff:learn` | Look back at a shipped release and feed it into the next |
 | `/jeff:help` | Say where the project stands, what's next, and list the commands |
 
@@ -73,7 +73,7 @@ Uninstall: `~/tools/jeff/install.sh --uninstall --cursor --global` removes `jeff
 2. **Map**: `/jeff:map` settles what problem this is and for whom, lays out what people do, then slices a first release around one outcome. Give it a brief or notes and it starts from those.
 3. **Understand**: `/jeff:research` keeps interviews, how people manage today, and the patterns in them. `/jeff:opportunity` turns needs into solutions you can compare.
 4. **Check**: `/jeff:hypothesis risks` shows what the release rests on. Test the part you're unsure of and can't afford to be wrong about.
-5. **Build**: `/jeff:bdd` for tasks with acceptance criteria, `/jeff:issues` for GitHub.
+5. **Build**: `/jeff:bdd` for tasks with acceptance criteria, `/jeff:issues` to file them in Linear or GitHub.
 6. **Learn**: once people have used it, `/jeff:learn` compares what happened with what you hoped for, and updates the map for the next release.
 
 The order is a suggestion. Any command works at any time, and `/jeff:help` tells you where you are.

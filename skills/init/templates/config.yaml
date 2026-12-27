@@ -2,7 +2,15 @@
 project_name: "{project_name}"
 created: "{created}"
 
-# GitHub integration settings
+# Where /jeff:issues files work: linear or github. Empty means it asks.
+tracker: ""
+
+# Linear settings
+linear:
+  # Team key, such as ENG
+  team: ""
+
+# GitHub settings
 github:
   # Labels to apply to generated issues
   labels:

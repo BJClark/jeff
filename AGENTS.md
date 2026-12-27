@@ -20,7 +20,7 @@ Jeff is a set of AI-assistant skills for product discovery. It combines three fr
 | `/jeff:opportunity` | Explore needs and compare solutions in an Opportunity Solution Tree |
 | `/jeff:hypothesis` | Find the riskiest assumptions, test them, record results |
 | `/jeff:bdd` | Turn a release into tasks with acceptance criteria |
-| `/jeff:issues` | Generate GitHub issues from artifacts |
+| `/jeff:issues` | Generate Linear or GitHub issues from artifacts |
 | `/jeff:learn` | Look back at a shipped release and feed it into the next |
 | `/jeff:help` | Say where the project stands, what's next, and list the commands |
 

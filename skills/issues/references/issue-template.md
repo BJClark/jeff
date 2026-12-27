@@ -1,4 +1,6 @@
-# GitHub Issue Template
+# Issue Template
+
+The same body works in Linear and GitHub.
 
 Every issue generated from jeff artifacts follows this structure. Consistent shape keeps triage scannable, and the context lets someone pick up an issue without having been in the mapping session.
 
@@ -32,7 +34,7 @@ For an opportunity or experiment issue, replace **Where in their journey** and *
 - **Resting on** — the thing that would make this issue pointless if it turned out false. An engineer who knows "we're only 2 out of 5 sure people arrive this way" builds differently.
 - **Source** — always include the artifact filename and heading path. An older table map has no steps or IDs: `STORY_MAP.md > Activity > Story name`.
 - **Acceptance Criteria** — behavioural, 3–6 items, pass/fail. Same rules as `jeff:bdd`. If `TASKS.md` has them, copy those.
-- **Notes** — links to interviews, research insights, dependencies on other issues. GitHub will render `#123`-style issue references; use them for dependencies.
+- **Notes** — links to interviews, research insights, dependencies on other issues. GitHub will render `#123`-style issue references; use them for dependencies. In Linear, use a "blocked by" relation instead.
 
 ## Title conventions
 
@@ -45,11 +47,11 @@ Consistent prefixes keep grep-filtering the issue list trivial.
 ## Labels
 
 Always:
-- `jeff` — signals the issue came from a jeff artifact. Filterable in GitHub.
+- `jeff` — signals the issue came from a jeff artifact. Filterable in the tracker.
 
 By source:
-- `release-1`, `release-2`, … — the story's release.
-- `walking-skeleton` — also on that release's skeleton line.
+- `release-1`, `release-2`, … — the story's release (GitHub only; Linear uses a project).
+- `walking-skeleton` — also on that release's skeleton line (GitHub only; Linear uses a milestone).
 - `opportunity` — opportunity solutions.
 - `experiment` — hypothesis validation issues.
 
@@ -81,4 +83,4 @@ Someone who was sent a plan can see what their friend is cooking before signing 
 - Copying the plan (#14) depends on this.
 ```
 
-Labels on this issue: `jeff`, `release-1`, `walking-skeleton`.
+On GitHub, its labels are `jeff`, `release-1`, `walking-skeleton`. In Linear it's labelled `jeff`, in the R1 project, under the `Walking skeleton` milestone.

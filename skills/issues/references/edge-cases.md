@@ -4,7 +4,7 @@
 
 **Detection.** Story map or OST is mostly HTML comments and template-scaffold placeholders.
 
-**Why it's bad.** GitHub fills up with `<!-- Activity 1 -->` as issue titles. Nobody benefits.
+**Why it's bad.** The tracker fills up with `<!-- Activity 1 -->` as issue titles. Nobody benefits.
 
 **Redirect.** Skip anything inside `<!-- -->`, `_not yet_`, and empty table cells. If there's nothing else, tell the user to populate the artifact first.
 
@@ -18,7 +18,7 @@
 
 ## Duplicate title check skipped
 
-**Detection.** Skill proceeds to `gh issue create` without first running `gh issue list --search`.
+**Detection.** Skill creates an issue without first searching the tracker for it.
 
 **Why it's bad.** Users re-running `/jeff:issues` after story-map edits create duplicates of issues they already filed.
 
@@ -52,7 +52,7 @@
 
 **Detection.** Body is >10k chars, most of it quoted interview transcripts.
 
-**Why it's bad.** GitHub renders it, but nobody reads it. The signal-to-noise ratio drops; contributors skim and miss the acceptance criteria.
+**Why it's bad.** It renders, but nobody reads it. The signal-to-noise ratio drops; contributors skim and miss the acceptance criteria.
 
 **Redirect.** Link to `INSIGHTS.md` or `USER_INTERVIEWS.md` in Notes instead of inlining full quotes. Keep the body focused: Summary, Context, Acceptance Criteria, short Notes.
 
@@ -63,6 +63,22 @@
 **Why it's bad.** Team members read the file assuming it's current.
 
 **Redirect.** On each new batch, write a new dated file — don't overwrite. Over time the directory shows the creation history. If the user wants a consolidated view, they can generate one manually; don't auto-maintain.
+
+## Wrong Linear workspace or team
+
+**Detection.** More than one Linear connection, or a team that doesn't obviously match the project.
+
+**Why it's bad.** Issues, a project and labels land in front of the wrong people, possibly another company.
+
+**Redirect.** Name the workspace and team in the confirmation, and wait for a yes. If `config.yaml` names a team that isn't in the workspace, stop and ask.
+
+## Changing tracker halfway
+
+**Detection.** Stories have **Issue** lines for one tracker and the user now asks for the other.
+
+**Why it's bad.** The same story ends up in two places, and only one gets updated.
+
+**Redirect.** Say how many are already filed and where. Ask whether to file only the rest, or move everything over. Moving means new issues and new **Issue** lines; the user closes the old ones.
 
 ## Running `--create` in the wrong repo
 

@@ -37,7 +37,7 @@ Never delete invalidated hypotheses. They're the memory of what's been tried.
 ## How the artifacts talk to each other
 
 ```
-research/USER_INTERVIEWS.md ──→ research/JOURNEY.md ──→ OPPORTUNITIES.md ──→ STORY_MAP.md ──→ TASKS.md ──→ GitHub
+research/USER_INTERVIEWS.md ──→ research/JOURNEY.md ──→ OPPORTUNITIES.md ──→ STORY_MAP.md ──→ TASKS.md ──→ Linear or GitHub
               └───────────────→ research/INSIGHTS.md ──────↑    │                │  ↑
                                                                 ↓                ↓  │
                                                           HYPOTHESES.md ←── assumptions
@@ -106,7 +106,7 @@ In practice:
 5. **Writing opportunities that are really solutions.** `/jeff:opportunity` will redirect — let it.
 6. **Testing everything.** Test what you're unsure of and can't afford to be wrong about.
 7. **Single-source insights.** One interview is a story; it goes under `Emerging Patterns`.
-8. **Creating 30 GitHub issues at once.** One release at a time.
+8. **Creating 30 issues at once.** One release at a time.
 9. **Shipping and moving on.** Five minutes with `/jeff:learn` is worth more than another planning session.
 
 ## Projects started before jeff 0.4
@@ -119,6 +119,7 @@ Everything still works. Table-style story maps are readable by every skill, and 
 - **Want to see a finished map?** `skills/map/examples/finished-map.md`.
 - **Picking an experiment?** `skills/opportunity/references/experiment-methods.md`.
 - **Writing good acceptance criteria?** `skills/bdd/references/acceptance-criteria.md`.
+- **Setting up Linear?** `skills/issues/references/linear-setup.md`.
 - **Setting up GitHub?** `skills/issues/references/gh-cli-setup.md`.
 
 ## Methodology sources

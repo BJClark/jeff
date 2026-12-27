@@ -41,7 +41,7 @@ allowed-tools:
    | A release has shipped and has no entry in `LEARNINGS.md` | `/jeff:learn` |
    | A test has finished and isn't recorded | `/jeff:hypothesis` with its ID |
    | The next release rests on an untested assumption with low confidence and high cost | `/jeff:hypothesis risks` |
-   | The next release is sliced but has no tasks or issues | `/jeff:bdd`, or `/jeff:issues` to go straight to GitHub |
+   | The next release is sliced but has no tasks or issues | `/jeff:bdd`, or `/jeff:issues` to go straight to Linear or GitHub |
    | There are stories but no release | `/jeff:map releases` |
    | There's a frame but no backbone, or a backbone but no stories | `/jeff:map` |
    | There are three or more interviews and no insights | `/jeff:research insight` |
@@ -71,7 +71,7 @@ A set of skills for product discovery, from a rough problem to a shipped release
 | `/jeff:opportunity`   | Explore needs and compare solutions.                             |
 | `/jeff:hypothesis`    | Find the riskiest assumptions and test them.                     |
 | `/jeff:bdd`           | Turn a release into tasks with acceptance criteria.              |
-| `/jeff:issues`        | Create GitHub issues.                                            |
+| `/jeff:issues`        | Create Linear or GitHub issues.                                  |
 | `/jeff:learn`         | Look back at a release and feed it into the next.                |
 | `/jeff:help`          | Where you are, what's next, and this list.                       |
 

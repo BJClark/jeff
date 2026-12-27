@@ -6,7 +6,15 @@ Send user to `/jeff:init`.
 
 ## Artifacts still template placeholders
 
-"Your story map / OST / hypotheses have no real content yet. Run `/jeff:map`, `/jeff:opportunity`, or `/jeff:hypothesis` first." Don't generate issues from placeholders — they'll be noise in GitHub.
+"Your story map / OST / hypotheses have no real content yet. Run `/jeff:map`, `/jeff:opportunity`, or `/jeff:hypothesis` first." Don't generate issues from placeholders — they'll be noise in the tracker.
+
+## No Linear connection
+
+See "Find the tools" in `linear-setup.md`. Keep the drafts, and don't switch to GitHub unasked.
+
+## Linear refuses a create
+
+Usually a permission on the team, or a label or project from another team. Show the error as it came back, and don't retry into a different team.
 
 ## `gh` CLI not installed
 
